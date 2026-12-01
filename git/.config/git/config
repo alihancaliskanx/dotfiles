@@ -11,7 +11,7 @@
 [user]
 	name = alihancaliskanx
 	email = alihancaliskan@workmail.com
-	signingkey = /home/sups/.ssh/anahtar.pub
+	signingkey = ~/.ssh/anahtar.pub
 [push]
   autoSetupRemote = true
 [credential "https://github.com"]
@@ -20,11 +20,11 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !gh auth git-credential
-[include]
-	path = ~/.config/git/config.local
 [gpg]
 	format = ssh
 [commit]
 	gpgsign = true
 [gpg "ssh"]
-	allowedSignersFile = /home/sups/.config/git/allowed_signers
+	allowedSignersFile = ~/.config/git/allowed_signers
+[include]
+	path = ~/.config/git/config.local

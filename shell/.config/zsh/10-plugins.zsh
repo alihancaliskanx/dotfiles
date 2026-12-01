@@ -23,8 +23,10 @@ if [[ -r "$ZSH/custom/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh" ]]; 
   source "$ZSH/custom/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
 fi
 
-# Prevent oh-my-zsh from running compinit again (zsh-autocomplete already did).
-# We replace compinit with a no-op, source oh-my-zsh, then restore it.
+# Prevent oh-my-zsh from running compinit again (zsh-autocomplete already handles
+# completion) or clobbering ~/.zcompdump with an empty metadata-only file.
+ZSH_DISABLE_COMPFIX=true
+ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/omz-noop.zcompdump"
 function compinit { : ; }
 
 plugins=(
@@ -40,7 +42,6 @@ plugins=(
     web-search
     autoswitch_virtualenv
     zsh-interactive-cd
-    z
     fzf
     zsh-autosuggestions
     zsh-syntax-highlighting

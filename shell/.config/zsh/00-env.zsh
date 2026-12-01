@@ -29,9 +29,6 @@ export TERMINAL=alacritty
 # scripts that read $FILEMANAGER instead of calling xdg-open.
 export FILEMANAGER=dolphin
 
-# ssh-agent: the systemd user unit in the services package opens this socket.
-export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
-
 export PATH="$HOME/.local/bin:$PATH"
 
 # aurapilot autotest and gcc-arm toolchain

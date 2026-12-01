@@ -97,21 +97,28 @@ case "${1:-status}" in
 
     colour|color)
         [ $# -ge 2 ] || die "colour what? a name, #rrggbb, or three numbers"
-        if [ $# -eq 4 ]; then rgb="$2 $3 $4"; else rgb="$(name_to_rgb "$2")" || die "unknown colour: $2"; fi
+        if [ $# -eq 4 ]; then
+            for c in "$2" "$3" "$4"; do
+                [[ "$c" =~ ^[0-9]+$ ]] && [ "$c" -le 255 ] || die "RGB values must be integers 0..255: $c"
+            done
+            rgb="$2 $3 $4"
+        else
+            rgb="$(name_to_rgb "$2")" || die "unknown colour: $2"
+        fi
 
         if [ -w "$SYS/multi_intensity" ]; then
-            echo "$rgb" > "$SYS/multi_intensity"
+            printf '%s\n' "$rgb" > "$SYS/multi_intensity"
         else
             # logind's SetBrightness covers the level and nothing else, so this
             # is the one operation that genuinely needs root.
             note "colour needs root — multi_intensity is root-owned and logind only hands out brightness"
-            sudo sh -c "echo '$rgb' > '$SYS/multi_intensity'" || die "could not write the colour"
+            printf '%s\n' "$rgb" | sudo tee "$SYS/multi_intensity" >/dev/null || die "could not write the colour"
         fi
         printf 'colour : %s\n' "$(colour_now)"
         ;;
 
     -h|--help|help)
-        sed -n '3,45p' "$0" | sed 's/^# \{0,1\}//'
+        sed -n '3,33p' "$0" | sed 's/^# \{0,1\}//'
         ;;
 
     *) die "unknown command: $1  (try --help)" ;;

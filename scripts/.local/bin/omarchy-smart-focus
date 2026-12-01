@@ -1,10 +1,10 @@
 #!/bin/bash
 DIR="$1"
 ACTIVE=$(hyprctl activewindow -j)
-IS_FULLSCREEN=$(jq -r '.fullscreen' <<< "$ACTIVE")
+IS_FULLSCREEN=$(jq -r '.fullscreen // 0' <<< "$ACTIVE")
 
-# If window is maximized (1) or true fullscreen (2), use smooth cycle_next
-if [ "$IS_FULLSCREEN" = "1" ] || [ "$IS_FULLSCREEN" = "2" ]; then
+# If window is maximized (1), fullscreen (2), or both (3), use smooth cycle_next
+if [ "$IS_FULLSCREEN" = "1" ] || [ "$IS_FULLSCREEN" = "2" ] || [ "$IS_FULLSCREEN" = "3" ]; then
     if [ "$DIR" = "l" ] || [ "$DIR" = "u" ]; then
         hyprctl eval "hl.dispatch(hl.dsp.window.cycle_next({ next = false }))"
     else

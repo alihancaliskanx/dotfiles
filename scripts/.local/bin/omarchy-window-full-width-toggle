@@ -1,12 +1,16 @@
 #!/bin/bash
 
-# Get active window and monitor width
+# Get active window and logical monitor width
 ACTIVE=$(hyprctl activewindow -j)
-CURRENT_WIDTH=$(jq -r '.size[0]' <<< "$ACTIVE")
-MONITOR_ID=$(jq -r '.monitor' <<< "$ACTIVE")
-MONITOR_WIDTH=$(hyprctl monitors -j | jq -r --arg id "$MONITOR_ID" '.[] | select(.id == ($id | tonumber)) | .width')
+CURRENT_WIDTH=$(jq -r '.size[0] // empty' <<< "$ACTIVE")
+MONITOR_ID=$(jq -r '.monitor // empty' <<< "$ACTIVE")
+if [ -z "$CURRENT_WIDTH" ] || [ -z "$MONITOR_ID" ]; then
+    exit 0
+fi
 
-if [ -z "$CURRENT_WIDTH" ] || [ -z "$MONITOR_WIDTH" ]; then
+MONITOR_WIDTH=$(hyprctl monitors -j | jq -r --arg id "$MONITOR_ID" '.[] | select(.id == ($id | tonumber)) | ((.width / (.scale // 1)) | floor)')
+
+if [ -z "$MONITOR_WIDTH" ] || [ "$MONITOR_WIDTH" -le 0 ]; then
     exit 1
 fi
 

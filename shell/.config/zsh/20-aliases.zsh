@@ -58,7 +58,7 @@ alias gcad='git commit -a --amend'
 # ── config files ─────────────────────────────────────────────────────────────
 alias zc='nvim ~/.config/zsh'                      # zsh module directory
 alias reloadzsh='exec zsh'
-alias hconfig='nvim ~/.config/hypr/hyprland.conf'
+alias hconfig='nvim ~/.config/hypr/hyprland.lua'
 alias terconf='nvim ~/.config/alacritty/alacritty.toml'
 alias gconfig='nvim ~/.config/git/config'
 alias dotfiles='cd ~/Documents/Code/dotfiles'

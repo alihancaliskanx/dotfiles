@@ -5,8 +5,8 @@
 
 -- ─── 1. Applications & Launchers ─────────────────────────────────────────────
 o.bind("SUPER + RETURN", "Terminal (Alacritty)", "alacritty")
-o.bind("SUPER + SPACE", "Omarchy menu", "omarchy-menu toggle")
-o.bind("ALT + SPACE", "Apps menu", "omarchy-menu toggle apps")
+o.bind("SUPER + SPACE", "Omarchy menu", { menu = "root" })
+o.bind("ALT + SPACE", "Apps menu", { menu = "apps" })
 o.bind("SUPER + SHIFT + SPACE", "Toggle top bar", "omarchy-toggle-bar")
 
 -- Web Browsers
@@ -23,7 +23,6 @@ o.bind("SUPER + ALT + SHIFT + F", "File Manager (cwd)", { omarchy = "nautilus-cw
 o.bind("SUPER + ALT + RETURN", "Tmux", { omarchy = "terminal-tmux" })
 o.bind("SUPER + CTRL + RETURN", "Tmux Up", "omarchy-launch-terminal-tmux_up")
 o.bind("SUPER + SHIFT + N", "Editor (Neovim)", { omarchy = "editor" })
-o.bind("CTRL + ALT + SPACE", "Claude Desktop", "claude-desktop")
 
 -- Music & Media Apps
 local function discord_shortcut(key)
@@ -50,7 +49,6 @@ o.bind("SUPER + SHIFT + ALT + G", "WhatsApp", { webapp = "https://web.whatsapp.c
 o.bind("SUPER + SHIFT + CTRL + G", "Google Messages", { webapp = "https://messages.google.com/web/conversations", focus = true })
 o.bind("SUPER + SHIFT + X", "X (Twitter)", { webapp = "https://x.com/" })
 o.bind("SUPER + SHIFT + ALT + X", "X Post", { webapp = "https://x.com/compose/post" })
-o.bind("SUPER + SHIFT + SLASH", "1Password", { omarchy = "1password" })
 o.bind("SUPER + SHIFT + O", "Obsidian", { launch = "obsidian", focus = "^obsidian$" })
 o.bind("SUPER + SHIFT + W", "Omawrite", { launch = "omawrite" })
 o.bind("SUPER + SHIFT + G", "Signal", { omarchy = "signal" })
@@ -64,7 +62,6 @@ o.bind("SUPER + ALT + SHIFT + S", "Google Maps", { webapp = "https://maps.google
 -- ─── 3. Window Management & Session ──────────────────────────────────────────
 o.bind("SUPER + W", "Close window", hl.dsp.window.close())
 o.bind("SUPER + CTRL + ESCAPE", "Force kill window", "hyprctl kill")
-o.bind("SUPER + CTRL + ALT + DELETE", "Close all windows", "omarchy-hyprland-window-close-all")
 o.bind("SUPER + ALT + W", "Close all windows", "omarchy-hyprland-window-close-all")
 o.bind("SUPER + SHIFT + V", "Windows VM", "windows-vm-smart-launch.sh")
 o.bind("SUPER + CTRL + SHIFT + W", "Stop Windows VM", "windows-vm-stop.sh")
@@ -92,8 +89,8 @@ o.bind("SUPER + ALT + K", "Tmux keybindings", "omarchy-menu-tmux-keybindings")
 o.bind("SUPER + CTRL + K", "Herdr keybindings", "omarchy-menu-herdr-keybindings")
 o.bind("SUPER + SHIFT + P", "Power profile", "power-profile")
 
-o.bind("SUPER + SHIFT + H", "System menu", "omarchy-menu toggle system")
-o.bind("CTRL + ALT + DELETE", "System menu", "omarchy-menu toggle system")
+o.bind("SUPER + SHIFT + H", "System menu", { menu = "system" })
+o.bind("CTRL + ALT + DELETE", "System menu", { menu = "system" })
 
 -- Window width presets
 o.bind("SUPER + ALT + Home", "Save window width", "omarchy-hyprland-window-width save")
@@ -196,8 +193,8 @@ o.bind("SUPER + ALT + PERIOD", "Move window to right monitor", o.workspaces.move
 o.bind("CTRL + ALT + TAB", "Focus on next monitor", hl.dsp.focus({ monitor = "+1" }))
 o.bind("CTRL + ALT + SHIFT + TAB", "Focus on previous monitor", hl.dsp.focus({ monitor = "-1" }))
 
-o.bind("SUPER + SLASH", "Monitor scaling up", "omarchy-hyprland-monitor-scaling up")
-o.bind("SUPER + ALT + SLASH", "Monitor scaling down", "omarchy-hyprland-monitor-scaling down")
+o.bind("SUPER + KP_Multiply", "Monitor scaling up", "omarchy-hyprland-monitor-scaling up")
+o.bind("SUPER + KP_Divide", "Monitor scaling down", "omarchy-hyprland-monitor-scaling down")
 o.bind("SUPER + CTRL + Delete", "Toggle laptop display", "omarchy-hyprland-monitor-internal toggle")
 o.bind("SUPER + CTRL + ALT + Delete", "Toggle laptop display mirroring", "omarchy-hyprland-monitor-internal-mirror toggle")
 
@@ -259,26 +256,26 @@ o.bind("SUPER + CTRL + Page_Up", "Next track", "~/.local/bin/omarchy-media Next"
 o.bind("SUPER + CTRL + Page_Down", "Previous track", "~/.local/bin/omarchy-media Previous")
 
 -- ─── 12. Omarchy Utilities, Menus & Panels ───────────────────────────────────
-o.bind("SUPER + ESCAPE", "System menu", "omarchy-menu toggle system")
-o.bind("XF86PowerOff", "Power menu", "omarchy-menu toggle system", { locked = true })
-o.bind("SUPER + CTRL + SPACE", "Background switcher", "omarchy-menu toggle background")
-o.bind("SUPER + SHIFT + CTRL + SPACE", "Theme menu", "omarchy-menu toggle theme")
-o.bind("SUPER + CTRL + E", "Emojis", "omarchy-shell shell toggle omarchy.emojis")
+o.bind("SUPER + ESCAPE", "System menu", { menu = "system" })
+o.bind("XF86PowerOff", "Power menu", { menu = "system" }, { locked = true })
+o.bind("SUPER + CTRL + SPACE", "Background switcher", { menu = "background" })
+o.bind("SUPER + SHIFT + CTRL + SPACE", "Theme menu", { menu = "theme" })
+o.bind("SUPER + CTRL + E", "Emojis", { panel = "omarchy.emojis" })
 o.bind("SUPER + CTRL + Q", "Calculator", "omacalc")
 o.bind("XF86Calculator", "Calculator", "omacalc")
-o.bind("SUPER + CTRL + S", "Share menu", "omarchy-menu toggle share")
-o.bind("SUPER + CTRL + C", "Capture menu", "omarchy-menu toggle capture")
-o.bind("SUPER + CTRL + O", "Toggle menu", "omarchy-menu toggle toggle")
-o.bind("SUPER + CTRL + H", "Hardware menu", "omarchy-menu toggle hardware")
+o.bind("SUPER + CTRL + S", "Share menu", { menu = "share" })
+o.bind("SUPER + CTRL + C", "Capture menu", { menu = "capture" })
+o.bind("SUPER + CTRL + O", "Toggle menu", { menu = "toggle" })
+o.bind("SUPER + CTRL + H", "Hardware menu", { menu = "hardware" })
 
 -- Quick Panels
-o.bind("SUPER + CTRL + A", "Audio panel", "omarchy-shell shell toggle omarchy.audio")
-o.bind("SUPER + CTRL + B", "Bluetooth panel", "omarchy-shell shell toggle omarchy.bluetooth")
-o.bind("SUPER + ALT + B", "Bluetooth sound control panel", "omarchy-shell shell toggle sups.bluetooth-sound-control")
-o.bind("SUPER + CTRL + D", "Display panel", "omarchy-shell shell toggle omarchy.monitor")
-o.bind("SUPER + CTRL + ALT + D", "Calendar panel", "omarchy-shell shell toggle omarchy.clock")
-o.bind("SUPER + CTRL + W", "Network panel", "omarchy-shell shell toggle omarchy.network")
-o.bind("SUPER + CTRL + P", "Power panel", "omarchy-shell shell toggle omarchy.power")
+o.bind("SUPER + CTRL + A", "Audio panel", { panel = "omarchy.audio" })
+o.bind("SUPER + CTRL + B", "Bluetooth panel", { panel = "omarchy.bluetooth" })
+o.bind("SUPER + ALT + B", "Bluetooth sound control panel", { panel = "sups.bluetooth-sound-control" })
+o.bind("SUPER + CTRL + D", "Display panel", { panel = "omarchy.monitor" })
+o.bind("SUPER + CTRL + ALT + D", "Calendar panel", { panel = "omarchy.clock" })
+o.bind("SUPER + CTRL + W", "Network panel", { panel = "omarchy.network" })
+o.bind("SUPER + CTRL + P", "Power panel", { panel = "omarchy.power" })
 o.bind("SUPER + CTRL + T", "Activity (btop)", { tui = "btop" })
 o.bind("SUPER + SHIFT + CTRL + A", "AI Agent picker", "omarchy-agent --pick")
 
@@ -292,7 +289,7 @@ for panel = 1, 9 do
 end
 
 -- Reminders & Notifications
-o.bind("SUPER + CTRL + R", "Set reminder", "omarchy-menu toggle reminder-set")
+o.bind("SUPER + CTRL + R", "Set reminder", { menu = "reminder-set" })
 o.bind("SUPER + CTRL + ALT + R", "Show reminders", "omarchy-reminder show")
 o.bind("SUPER + SHIFT + CTRL + R", "Clear reminders", "omarchy-reminder clear")
 
@@ -330,7 +327,7 @@ o.bind("SUPER + CTRL + ALT + Z", "Reset zoom", function()
 end)
 
 -- Clipboard shortcuts
-o.bind("SUPER + V", "Clipboard manager", "omarchy-shell shell toggle omarchy.clipboard")
+o.bind("SUPER + V", "Clipboard manager", { panel = "omarchy.clipboard" })
 o.bind("SUPER + CTRL + V", "Clear clipboard", "omarchy-shell shell call omarchy.clipboard confirmClearHistory '' && wl-copy -c && omarchy-shell osd show '{\"icon\":\"󰅍\",\"message\":\"Clipboard Cleared\"}'")
 
 -- Hardware Lid Switch
@@ -339,23 +336,31 @@ o.bind("switch:off:Lid Switch", nil, "omarchy-hyprland-monitor-clamshell", { loc
 
 -- ─── 13. Dynamic Selection Capture Layer ─────────────────────────────────────
 local selection_layers = 0
+local selection_keys = {
+  ["RETURN"] = "--take-window",
+  ["CTRL + RETURN"] = "--take-fullscreen",
+  ["TAB"] = "--select-window next",
+  ["CTRL + TAB"] = "--select-window prev",
+  ["LEFT"] = "--select-window left",
+  ["RIGHT"] = "--select-window right",
+  ["UP"] = "--select-window up",
+  ["DOWN"] = "--select-window down",
+}
 local selection_binds = {}
+
+local function selection_bind_alive(keybind)
+  return keybind ~= nil and tostring(keybind) ~= "HL.Keybind(expired)"
+end
 
 hl.on("layer.opened", function(layer)
   if layer.namespace == "selection" then
     selection_layers = selection_layers + 1
     if selection_layers == 1 then
-      selection_binds = {
-        hl.bind("RETURN", hl.dsp.exec_cmd("omarchy-capture-region --take-window"), { description = "Capture highlighted window" }),
-        hl.bind("CTRL + RETURN", hl.dsp.exec_cmd("omarchy-capture-region --take-fullscreen"), { description = "Capture entire screen" }),
-        hl.bind("TAB", hl.dsp.exec_cmd("omarchy-capture-region --select-window next"), { description = "Select next window to capture" }),
-        hl.bind("CTRL + TAB", hl.dsp.exec_cmd("omarchy-capture-region --select-window prev"), { description = "Select previous window to capture" }),
-      }
-      for _, direction in ipairs({ "left", "right", "up", "down" }) do
-        table.insert(
-          selection_binds,
-          hl.bind(direction:upper(), hl.dsp.exec_cmd("omarchy-capture-region --select-window " .. direction), { description = "Select window to capture" })
-        )
+      for keys, mode in pairs(selection_keys) do
+        if not selection_bind_alive(selection_binds[keys]) then
+          selection_binds[keys] = hl.bind(keys, hl.dsp.exec_cmd("omarchy-capture-region " .. mode))
+        end
+        selection_binds[keys]:set_enabled(true)
       end
     end
   end
@@ -365,10 +370,11 @@ hl.on("layer.closed", function(layer)
   if layer.namespace == "selection" and selection_layers > 0 then
     selection_layers = selection_layers - 1
     if selection_layers == 0 then
-      for _, keybind in ipairs(selection_binds) do
-        keybind:unbind()
+      for _, keybind in pairs(selection_binds) do
+        if selection_bind_alive(keybind) then
+          keybind:set_enabled(false)
+        end
       end
-      selection_binds = {}
     end
   end
 end)

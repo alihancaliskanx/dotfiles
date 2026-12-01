@@ -1,12 +1,64 @@
 {
   "bar": {
+    "background": "opaque",
     "layout": {
       "center": [
         {
-          "format": "dddd HH:mm",
-          "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.indicators"
+        },
+        {
           "id": "omarchy.clock",
+          "format": "ddd d MMM h:mm AP",
+          "formatAlt": "d MMMM 'W'ww yyyy",
           "verticalFormat": "HH\n—\nmm"
+        }
+      ],
+      "centerBegin": [],
+      "centerEnd": [
+        {
+          "cities": [
+            {
+              "name": "Istanbul",
+              "zone": "Europe/Istanbul"
+            },
+            {
+              "lat": 28,
+              "lon": 17,
+              "name": "Libya",
+              "region": "LY",
+              "zone": "Africa/Tripoli"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            },
+            {
+              "name": "Los Angeles",
+              "zone": "America/Los_Angeles"
+            },
+            {
+              "name": "New York",
+              "zone": "America/New_York"
+            },
+            {
+              "name": "London",
+              "zone": "Europe/London"
+            }
+          ],
+          "id": "omarchy.elsewhen",
+          "offsetMode": "home"
+        },
+        {
+          "id": "omarchy.weather"
+        },
+        {
+          "id": "omarchy.system-update"
+        },
+        {
+          "id": "omarchy.nightlight"
+        },
+        {
+          "id": "omarchy.media"
         }
       ],
       "left": [
@@ -22,7 +74,15 @@
       ],
       "right": [
         {
-          "id": "omarchy.tray"
+          "id": "omarchy.tray",
+          "pinned": [
+            "discord_status_icon_1",
+            "tuxedo-control-center_status_icon_1",
+            "steam",
+            "qBittorrent",
+            "spotify-client"
+          ],
+          "hidden": []
         },
         {
           "id": "io.github.michaelsucks.pastel-stats"
@@ -43,9 +103,6 @@
           "id": "sups.audio"
         },
         {
-          "id": "io.github.ncr.omaphones"
-        },
-        {
           "id": "sups.bluetooth-sound-control"
         },
         {
@@ -64,73 +121,29 @@
           "id": "omarchy.monitor"
         }
       ],
-      "centerBegin": [
-        {
-          "id": "omarchy.indicators"
-        }
-      ],
-      "centerEnd": [
-        {
-          "id": "omarchy.elsewhen",
-          "cities": [
-            {
-              "name": "Istanbul",
-              "zone": "Europe/Istanbul"
-            },
-            {
-              "name": "Libya",
-              "zone": "Africa/Tripoli",
-              "lat": 28,
-              "lon": 17,
-              "region": "LY"
-            },
-            {
-              "name": "Tokyo",
-              "zone": "Asia/Tokyo"
-            },
-            {
-              "name": "Los Angeles",
-              "zone": "America/Los_Angeles"
-            },
-            {
-              "name": "New York",
-              "zone": "America/New_York"
-            },
-            {
-              "name": "London",
-              "zone": "Europe/London"
-            }
-          ],
-          "offsetMode": "home"
-        },
-        {
-          "id": "omarchy.weather"
-        },
-        {
-          "id": "omarchy.system-update"
-        },
-        {
-          "id": "omarchy.nightlight"
-        },
-        {
-          "id": "omarchy.media"
-        }
-      ],
       "tray": []
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
+  },
+  "cloneSourceRestores": [
+    "apurva.notifications"
+  ],
+  "disabledPlugins": [
+    "omarchy.notifications"
+  ],
+  "dock": {
+    "pinned": [
+      "Alacritty",
+      "zen",
+      "matlab_R2026b",
+      "X",
+      "YouTube"
+    ]
   },
   "idle": {
     "lock": 300,
     "screensaver": 150
   },
   "plugins": [],
-  "version": 1,
-  "disabledPlugins": [
-    "omarchy.notifications"
-  ],
-  "cloneSourceRestores": [
-    "apurva.notifications"
-  ]
+  "version": 1
 }
