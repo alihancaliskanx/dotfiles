@@ -119,12 +119,8 @@ o.bind("SUPER + ALT + S", "Move window to scratchpad", hl.dsp.window.move({ work
 o.bind("SUPER + SHIFT + RETURN", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
 
 -- ─── 6. Groups & Stacking ────────────────────────────────────────────────────
-o.bind("SUPER + Z", "Toggle group", hl.dsp.group.toggle())
 o.bind("SUPER + G", "Toggle group", hl.dsp.group.toggle())
-o.bind("SUPER + SHIFT + Z", "Change group active", hl.dsp.group.next())
-o.bind("SUPER + CTRL + Z", "Move out of group", hl.dsp.window.move({ out_of_group = true }))
 o.bind("SUPER + ALT + G", "Move out of group", hl.dsp.window.move({ out_of_group = true }))
-o.bind("SUPER + ALT + Z", "Move into group", hl.dsp.window.move({ into_group = "r" }))
 
 o.bind("SUPER + ALT + TAB", "Next window in group", hl.dsp.group.next())
 o.bind("SUPER + ALT + SHIFT + TAB", "Previous window in group", hl.dsp.group.prev())
@@ -254,15 +250,13 @@ o.bind_toggle("XF86TouchpadToggle", "Toggle touchpad", "touchpad", { locked = tr
 o.bind("XF86TouchpadOn", "Enable touchpad", "omarchy-toggle-touchpad on", { locked = true })
 o.bind("XF86TouchpadOff", "Disable touchpad", "omarchy-toggle-touchpad off", { locked = true })
 
--- Keypad media & volume
-o.bind("SUPER + plus", "Volume up", "~/.local/bin/omarchy-audio-output-volume raise", { repeating = true })
-o.bind("SUPER + minus", "Volume down", "~/.local/bin/omarchy-audio-output-volume lower", { repeating = true })
-o.bind("SUPER + KP_Add", "Volume up", "~/.local/bin/omarchy-audio-output-volume raise", { repeating = true })
-o.bind("SUPER + KP_Subtract", "Volume down", "~/.local/bin/omarchy-audio-output-volume lower", { repeating = true })
-o.bind("SUPER + ALT + KP_Add", "Next track", "~/.local/bin/omarchy-media Next")
-o.bind("SUPER + ALT + KP_Subtract", "Previous track", "~/.local/bin/omarchy-media Previous")
-o.bind("SUPER + CTRL + KP_Add", "Next track", "~/.local/bin/omarchy-media Next")
-o.bind("SUPER + CTRL + KP_Subtract", "Previous track", "~/.local/bin/omarchy-media Previous")
+-- PageUp/PageDown media & volume
+o.bind("SUPER + Page_Up", "Volume up", "~/.local/bin/omarchy-audio-output-volume raise", { repeating = true })
+o.bind("SUPER + Page_Down", "Volume down", "~/.local/bin/omarchy-audio-output-volume lower", { repeating = true })
+o.bind("SUPER + ALT + Page_Up", "Seek forward 10s", "~/.local/bin/omarchy-media Seek int64:10000000", { repeating = true })
+o.bind("SUPER + ALT + Page_Down", "Seek backward 10s", "~/.local/bin/omarchy-media Seek int64:-10000000", { repeating = true })
+o.bind("SUPER + CTRL + Page_Up", "Next track", "~/.local/bin/omarchy-media Next")
+o.bind("SUPER + CTRL + Page_Down", "Previous track", "~/.local/bin/omarchy-media Previous")
 
 -- ─── 12. Omarchy Utilities, Menus & Panels ───────────────────────────────────
 o.bind("SUPER + ESCAPE", "System menu", "omarchy-menu toggle system")
@@ -321,17 +315,17 @@ if o.cmd_present("voxtype") then
 end
 
 -- Zoom factor controls
-o.bind("SUPER + CTRL + EQUAL", "Zoom in", function()
+o.bind("SUPER + CTRL + Z", "Zoom in", function()
   local zoom = hl.get_config("cursor.zoom_factor") or 1
   hl.config({ cursor = { zoom_factor = zoom + 1 } })
 end)
-o.bind("SUPER + CTRL + MINUS", "Zoom out", function()
+o.bind("SUPER + CTRL + SHIFT + Z", "Zoom out", function()
   local zoom = hl.get_config("cursor.zoom_factor") or 1
   if zoom > 1 then
     hl.config({ cursor = { zoom_factor = zoom - 1 } })
   end
 end)
-o.bind("SUPER + CTRL + 0", "Reset zoom", function()
+o.bind("SUPER + CTRL + ALT + Z", "Reset zoom", function()
   hl.config({ cursor = { zoom_factor = 1 } })
 end)
 
