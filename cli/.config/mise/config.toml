@@ -1,0 +1,5 @@
+[tools]
+go = "latest"
+"npm:vercel" = "latest"
+
+[settings.upgrade]

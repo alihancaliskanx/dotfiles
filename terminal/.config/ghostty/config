@@ -22,6 +22,9 @@ cursor-style-blink = true
 # Scrollback
 scrollback-limit = 10000000
 
+# Shell integration
+shell-integration-features = ssh-env,ssh-terminfo
+
 # Background and foreground colors
 background = #101010
 foreground = #cdd6f4

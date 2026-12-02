@@ -116,6 +116,24 @@ else
     skip "stylua --check" "executable stylua"
 fi
 
+# ─── secrets ─────────────────────────────────────────────────────────────────
+if command -v gitleaks >/dev/null; then
+    gl_tmp="$(mktemp -d)"
+    if git ls-files -z | tar --null -T - -cf - 2>/dev/null | tar -xf - -C "$gl_tmp" 2>/dev/null; then
+        if gl_out="$(gitleaks dir --redact --no-banner "$gl_tmp" 2>&1)"; then
+            ok "gitleaks  (tracked files)"
+        else
+            bad "gitleaks  (potential secret in tracked files)"
+            printf '%s\n' "$gl_out" | tail -n 10
+        fi
+    else
+        bad "gitleaks  (failed to stage tracked files for scan)"
+    fi
+    rm -rf "$gl_tmp"
+else
+    skip "gitleaks" gitleaks
+fi
+
 # ─── repo consistency ────────────────────────────────────────────────────────
 # A package directory that no profile mentions is linked by nobody — exactly the
 # way a new package gets forgotten after being created.

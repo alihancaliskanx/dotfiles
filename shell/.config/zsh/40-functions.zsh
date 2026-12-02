@@ -39,3 +39,42 @@ fi
 # ── old names for the shared scripts ─────────────────────────────────────────
 alias sha256_kontrol='sha256-check'
 alias ros_docker='ros-docker'
+
+# ── directory & git navigation helpers ───────────────────────────────────────
+cpwd() {
+    local p="${PWD/#$HOME/~}"
+    if command -v wl-copy >/dev/null 2>&1; then
+        printf '%s' "$p" | wl-copy
+    elif command -v xclip >/dev/null 2>&1; then
+        printf '%s' "$p" | xclip -selection clipboard
+    else
+        printf '%s\n' "$p"
+        return 1
+    fi
+}
+
+repo() {
+    local dir
+    dir="$({
+        if command -v ghq >/dev/null 2>&1; then
+            ghq list --full-path 2>/dev/null
+        fi
+        if [ -d "$HOME/Documents/Code" ] && command -v fd >/dev/null 2>&1; then
+            fd -HI --max-depth 3 '^\.git$' "$HOME/Documents/Code" 2>/dev/null | sed 's|/\.git/*$||'
+        fi
+    } | awk '!seen[$0]++' | sed "s|^$HOME|~|" | fzf --layout=reverse --prompt='repo> ')"
+    [ -n "$dir" ] || return 0
+    cd "${dir/#\~/$HOME}" || return 1
+}
+
+wt() {
+    local selected path
+    selected="$(git worktree list --porcelain 2>/dev/null | awk '
+        /^worktree / { p = substr($0, 10) }
+        /^branch /   { b = substr($0, 8); sub("^refs/heads/", "", b); printf "%s\t%s\n", b, p; p = ""; b = "" }
+        /^detached$/ { printf "(detached)\t%s\n", p; p = "" }
+    ' | fzf --layout=reverse --delimiter=$'\t' --with-nth=1 --prompt='worktree> ' --preview 'git -C {2} log --oneline --color=always -20')"
+    [ -n "$selected" ] || return 0
+    path="${selected#*$'\t'}"
+    cd "$path" || return 1
+}
