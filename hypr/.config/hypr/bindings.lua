@@ -248,12 +248,12 @@ o.bind("XF86TouchpadOn", "Enable touchpad", "omarchy-toggle-touchpad on", { lock
 o.bind("XF86TouchpadOff", "Disable touchpad", "omarchy-toggle-touchpad off", { locked = true })
 
 -- PageUp/PageDown media & volume
-o.bind("SUPER + Page_Up", "Volume up", "~/.local/bin/omarchy-audio-output-volume raise", { repeating = true })
-o.bind("SUPER + Page_Down", "Volume down", "~/.local/bin/omarchy-audio-output-volume lower", { repeating = true })
-o.bind("SUPER + ALT + Page_Up", "Seek forward 10s", "~/.local/bin/omarchy-media Seek int64:10000000", { repeating = true })
-o.bind("SUPER + ALT + Page_Down", "Seek backward 10s", "~/.local/bin/omarchy-media Seek int64:-10000000", { repeating = true })
-o.bind("SUPER + CTRL + Page_Up", "Next track", "~/.local/bin/omarchy-media Next")
-o.bind("SUPER + CTRL + Page_Down", "Previous track", "~/.local/bin/omarchy-media Previous")
+o.bind("SUPER + Page_Down", "Volume up", "~/.local/bin/omarchy-audio-output-volume raise", { repeating = true })
+o.bind("SUPER + Page_Up", "Volume down", "~/.local/bin/omarchy-audio-output-volume lower", { repeating = true })
+o.bind("SUPER + ALT + Page_Down", "Seek forward 10s", "~/.local/bin/omarchy-media Seek int64:10000000", { repeating = true })
+o.bind("SUPER + ALT + Page_Up", "Seek backward 10s", "~/.local/bin/omarchy-media Seek int64:-10000000", { repeating = true })
+o.bind("SUPER + CTRL + Page_Down", "Next track", "~/.local/bin/omarchy-media Next")
+o.bind("SUPER + CTRL + Page_Up", "Previous track", "~/.local/bin/omarchy-media Previous")
 
 -- ─── 12. Omarchy Utilities, Menus & Panels ───────────────────────────────────
 o.bind("SUPER + ESCAPE", "System menu", { menu = "system" })
