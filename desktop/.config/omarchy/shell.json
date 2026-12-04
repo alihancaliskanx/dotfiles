@@ -8,7 +8,7 @@
         },
         {
           "id": "omarchy.clock",
-          "format": "ddd d MMM h:mm AP",
+          "format": "HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "verticalFormat": "HH\n—\nmm"
         }
@@ -52,13 +52,13 @@
           "id": "omarchy.weather"
         },
         {
+          "id": "omarchy.media"
+        },
+        {
           "id": "omarchy.system-update"
         },
         {
           "id": "omarchy.nightlight"
-        },
-        {
-          "id": "omarchy.media"
         }
       ],
       "left": [

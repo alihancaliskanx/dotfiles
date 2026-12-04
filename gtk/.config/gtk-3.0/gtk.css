@@ -160,3 +160,6 @@
         background-color: @red;
     }
 
+/* omarchy-glass begin */
+@import url("file:///usr/share/omarchy/default/gtk/glass.css");
+/* omarchy-glass end */
