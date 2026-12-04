@@ -1,19 +1,20 @@
 {
   "bar": {
-    "background": "opaque",
+    "background": "glassy",
     "layout": {
       "center": [
         {
-          "id": "omarchy.indicators"
-        },
-        {
-          "id": "omarchy.clock",
           "format": "HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
         }
       ],
-      "centerBegin": [],
+      "centerBegin": [
+        {
+          "id": "omarchy.indicators"
+        }
+      ],
       "centerEnd": [
         {
           "cities": [
@@ -74,6 +75,7 @@
       ],
       "right": [
         {
+          "hidden": [],
           "id": "omarchy.tray",
           "pinned": [
             "discord_status_icon_1",
@@ -81,8 +83,7 @@
             "steam",
             "qBittorrent",
             "spotify-client"
-          ],
-          "hidden": []
+          ]
         },
         {
           "id": "io.github.michaelsucks.pastel-stats"
