@@ -190,8 +190,8 @@ o.bind("SUPER + SHIFT + PERIOD", "Move workspace to right monitor", o.workspaces
 o.bind("SUPER + ALT + COMMA", "Move window to left monitor", o.workspaces.move_window_to_monitor("l"))
 o.bind("SUPER + ALT + PERIOD", "Move window to right monitor", o.workspaces.move_window_to_monitor("r"))
 
-o.bind("CTRL + ALT + TAB", "Focus on next monitor", hl.dsp.focus({ monitor = "+1" }))
-o.bind("CTRL + ALT + SHIFT + TAB", "Focus on previous monitor", hl.dsp.focus({ monitor = "-1" }))
+o.bind("SUPER + Q", "Focus next monitor", hl.dsp.focus({ monitor = "+1" }))
+o.bind("SUPER + SHIFT + Q", "Move window to next monitor", o.workspaces.move_window_to_monitor("+1"))
 
 o.bind("SUPER + KP_Multiply", "Monitor scaling up", "omarchy-hyprland-monitor-scaling up")
 o.bind("SUPER + KP_Divide", "Monitor scaling down", "omarchy-hyprland-monitor-scaling down")
