@@ -16,8 +16,8 @@ o.bind("SUPER + SHIFT + ALT + B", "Web Browser (Private)", { omarchy = "browser 
 
 -- File Managers
 o.bind("SUPER + E", "File Manager (Dolphin)", "xdg-open ~")
-o.bind("SUPER + SHIFT + F", "File Manager (Nautilus)", { omarchy = "nautilus" })
-o.bind("SUPER + ALT + SHIFT + F", "File Manager (cwd)", { omarchy = "nautilus-cwd" })
+o.bind("SUPER + SHIFT + F", "File Manager (Folio)", { omarchy = "files" })
+o.bind("SUPER + ALT + SHIFT + F", "File Manager (cwd)", { omarchy = "files-cwd" })
 
 -- Terminal multiplexers & tools
 o.bind("SUPER + ALT + RETURN", "Tmux", { omarchy = "terminal-tmux" })
@@ -136,6 +136,7 @@ o.bind("SUPER + ALT + PRINT", "Color picker", "pkill hyprpicker || hyprpicker -a
 o.bind("SUPER + SHIFT + PRINT", "Color picker", "pkill hyprpicker || hyprpicker -a")
 o.bind("SUPER + CTRL + PRINT", "Extract text (OCR)", "omarchy-capture-text")
 o.bind("ALT + PRINT", "Screenrecording", "omarchy-capture-screenrecording --stop-recording || omarchy-menu toggle trigger.capture.screenrecord")
+o.bind("SUPER + SHIFT + CTRL + ALT + C", "Screenrecording with no audio", "omarchy-capture-screenrecording")
 
 -- ─── 8. Arrow Keys: Focus & Movement ─────────────────────────────────────────
 o.bind("SUPER + LEFT", "Focus left", "~/.local/bin/omarchy-smart-focus l")
@@ -278,6 +279,9 @@ o.bind("SUPER + CTRL + W", "Network panel", { panel = "omarchy.network" })
 o.bind("SUPER + CTRL + P", "Power panel", { panel = "omarchy.power" })
 o.bind("SUPER + CTRL + T", "Activity (btop)", { tui = "btop" })
 o.bind("SUPER + SHIFT + CTRL + A", "AI Agent picker", "omarchy-agent --pick")
+o.bind("SUPER + SHIFT + CTRL + X", "Agents panel", { panel = "omarchy.agents" })
+o.bind("SUPER + code:49", "Toggle Quake console", hl.dsp.workspace.toggle_special("qconsole"))
+o.bind("SUPER + SHIFT + code:49", "Move window to Quake console", hl.dsp.window.move({ workspace = "special:qconsole", follow = false }))
 
 -- Right bar panel numbers 1-9
 for panel = 1, 9 do

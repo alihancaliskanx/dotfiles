@@ -24,6 +24,3 @@ hl.config({
     no_hardware_cursors = false,
   },
 })
-
--- 4-finger horizontal swipe for workspace navigation
-hl.gesture({ fingers = 4, direction = "horizontal", action = "workspace" })

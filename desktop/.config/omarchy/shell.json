@@ -4,7 +4,7 @@
     "layout": {
       "center": [
         {
-          "format": "HH:mm",
+          "format": "dddd HH:mm:ss",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
@@ -139,7 +139,8 @@
       "matlab_R2026b",
       "X",
       "YouTube"
-    ]
+    ],
+    "visibility": "hidden"
   },
   "idle": {
     "lock": 300,

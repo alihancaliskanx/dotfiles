@@ -1,5 +1,6 @@
 [tools]
 go = "latest"
+node = "26.14.0"
 "npm:vercel" = "latest"
 
 [settings.upgrade]
