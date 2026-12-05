@@ -39,8 +39,11 @@ PYEOF
 
 # 1. If window is already open in Hyprland, just focus it.
 if command -v hyprctl >/dev/null 2>&1; then
-  if hyprctl clients -j 2>/dev/null | jq -e '.[] | select(.class == "xfreerdp")' >/dev/null 2>&1; then
-    hyprctl dispatch focuswindow "class:xfreerdp"
+  WINDOW_ADDRESS="$(hyprctl clients -j 2>/dev/null | jq -r '.[] | select(.class == "xfreerdp") | .address' | head -n1 || true)"
+  if [[ -n "$WINDOW_ADDRESS" ]]; then
+    hyprctl dispatch "hl.dsp.focus({ window = \"address:$WINDOW_ADDRESS\" })" >/dev/null 2>&1 \
+      || hyprctl dispatch focuswindow "address:$WINDOW_ADDRESS" >/dev/null 2>&1 \
+      || true
     exit 0
   fi
 fi
@@ -87,7 +90,7 @@ fi
 
 # 4. Wait until Windows RDP actually answers an X.224 Connection Confirm.
 RDP_UP=0
-for _ in $(seq 1 60); do
+for _ in $(seq 1 80); do
   if rdp_ready; then
     RDP_UP=1
     break
@@ -152,4 +155,32 @@ if [[ -n "$RDP_SCALE" ]]; then
 fi
 
 # 6. Launch FreeRDP with credentials on stdin (keeps password out of /proc).
-printf '%s\n' "${RDP_ARGS[@]}" | xfreerdp3 /args-from:stdin
+# Retry transient early-boot disconnects (Windows can answer X.224 before NLA/logon is ready),
+# but never reopen if the user closes an active session.
+MAX_ATTEMPTS=6
+for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
+  START_TS="$(date +%s)"
+  set +e
+  printf '%s\n' "${RDP_ARGS[@]}" | xfreerdp3 /args-from:stdin
+  RDP_RC=$?
+  set -e
+  ELAPSED=$(( $(date +%s) - START_TS ))
+
+  if [[ "$RDP_RC" -eq 0 || "$ELAPSED" -ge 15 ]]; then
+    exit 0
+  fi
+
+  STATUS_NOW="$(docker inspect --format='{{.State.Status}}' omarchy-windows 2>/dev/null || echo "stopped")"
+  if [[ "$STATUS_NOW" != "running" ]]; then
+    osd "󰀦" "VM stopped"
+    exit 1
+  fi
+
+  if ((attempt < MAX_ATTEMPTS)); then
+    osd "󰍲" "Windows · Connecting"
+    sleep 3
+  fi
+done
+
+osd "󰀦" "RDP failed"
+exit 1
