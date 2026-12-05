@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -n ${1:-} ]]; then
+  ADDRESS=$1
+  WORKSPACE=$(hyprctl clients -j | jq -r --arg address "$ADDRESS" 'first(.[] | select(.address == $address) | .workspace.id) // empty')
+else
+  read -r ADDRESS WORKSPACE < <(hyprctl activewindow -j | jq -r '"\(.address // "") \(.workspace.id // "")"')
+fi
+
+[[ -n $ADDRESS && $WORKSPACE =~ ^[0-9]+$ ]] || exit 1
+[[ $(omarchy-dock visibility) != "off" ]] || exit 0
+
+if clients=$(hyprctl clients -j); then
+  while read -r tag; do
+    [[ $tag =~ ^omarchy-minimized-from-[0-9]+$ && $tag != "omarchy-minimized-from-$WORKSPACE" ]] || continue
+    hyprctl dispatch "hl.dsp.window.tag({ tag = \"-$tag\", window = \"address:$ADDRESS\" })" >/dev/null
+  done < <(jq -r --arg address "$ADDRESS" '.[] | select(.address == $address) | (.tags // [])[]' <<<"$clients")
+fi
+
+hyprctl dispatch "hl.dsp.window.tag({ tag = \"+omarchy-minimized-from-$WORKSPACE\", window = \"address:$ADDRESS\" })" >/dev/null
+hyprctl dispatch "hl.dsp.window.move({ workspace = \"special:minimized\", follow = false, window = \"address:$ADDRESS\" })" >/dev/null
+
+# Avoid dispatching focus to the same workspace, which triggers workspace_back_and_forth.
+CURRENT_WORKSPACE=$(hyprctl activeworkspace -j | jq -r '.id // empty')
+if [[ "$CURRENT_WORKSPACE" != "$WORKSPACE" ]]; then
+  hyprctl dispatch "hl.dsp.focus({ workspace = \"$WORKSPACE\" })" >/dev/null
+fi

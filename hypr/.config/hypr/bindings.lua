@@ -38,7 +38,6 @@ o.bind("SUPER + D", "Discord", { launch = "discord", focus = "^discord$" })
 o.bind("SUPER + ALT + M", "Discord mute", discord_shortcut("M"), { locked = true })
 o.bind("SUPER + ALT + D", "Discord deafen", discord_shortcut("D"), { locked = true })
 o.bind("SUPER + M", "Spotify", { omarchy = "spotify" })
-o.bind("SUPER + SHIFT + M", "Music (Spotify)", { omarchy = "spotify" })
 o.bind("SUPER + SHIFT + ALT + M", "Music TUI (cliamp)", { tui = "cliamp", focus = true })
 
 -- ─── 2. Web Apps & Services (Omarchy Ecosystem) ──────────────────────────────
@@ -111,6 +110,8 @@ o.bind("SUPER + SHIFT + TAB", "Previous workspace", hl.dsp.focus({ workspace = "
 o.bind("SUPER + CTRL + TAB", "Former workspace", hl.dsp.focus({ workspace = "previous_per_monitor" }))
 
 -- ─── 5. Scratchpad ───────────────────────────────────────────────────────────
+o.bind("SUPER + SHIFT + M", "Minimize window to the dock", "omarchy-window-minimize")
+o.bind("SUPER + CTRL + M", "Toggle minimized windows", hl.dsp.workspace.toggle_special("minimized"))
 o.bind("SUPER + S", "Toggle Scratchpad", hl.dsp.workspace.toggle_special("scratchpad"))
 o.bind("SUPER + ALT + S", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
 o.bind("SUPER + SHIFT + RETURN", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
