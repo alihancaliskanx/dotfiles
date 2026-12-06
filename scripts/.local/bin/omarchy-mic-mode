@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy"
+STATE_FILE="$STATE_DIR/mic-mode"
+SOURCE="@DEFAULT_AUDIO_SOURCE@"
+
+read_mode() {
+  if [[ -f "$STATE_FILE" ]]; then
+    local mode
+    mode="$(cat "$STATE_FILE" 2>/dev/null || true)"
+    case "$mode" in
+      muted | ptt | on)
+        printf '%s\n' "$mode"
+        return
+        ;;
+    esac
+  fi
+  printf 'muted\n'
+}
+
+write_mode() {
+  mkdir -p "$STATE_DIR"
+  printf '%s\n' "$1" >"$STATE_FILE"
+}
+
+osd() {
+  omarchy-osd -i "$1" -m "$2" >/dev/null 2>&1 || true
+}
+
+set_mute() {
+  wpctl set-mute "$SOURCE" "$1" >/dev/null 2>&1 || true
+}
+
+apply_mode() {
+  case "$1" in
+    muted)
+      write_mode muted
+      set_mute 1
+      osd microphone-muted "Mic: Muted"
+      ;;
+    ptt)
+      write_mode ptt
+      set_mute 1
+      osd microphone "Mic: Push-to-Talk"
+      ;;
+    on)
+      write_mode on
+      set_mute 0
+      osd microphone "Mic: On"
+      ;;
+  esac
+}
+
+case "${1:-cycle}" in
+  cycle)
+    case "$(read_mode)" in
+      muted) apply_mode ptt ;;
+      ptt) apply_mode on ;;
+      on) apply_mode muted ;;
+    esac
+    ;;
+  ptt-down)
+    if [[ "$(read_mode)" == "ptt" ]]; then
+      set_mute 0
+    fi
+    ;;
+  ptt-up)
+    if [[ "$(read_mode)" == "ptt" ]]; then
+      set_mute 1
+    fi
+    ;;
+  status)
+    read_mode
+    ;;
+  *)
+    echo "Usage: omarchy-mic-mode [cycle|ptt-down|ptt-up|status]" >&2
+    exit 1
+    ;;
+esac

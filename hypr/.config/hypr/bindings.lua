@@ -40,12 +40,12 @@ o.bind("SUPER + ALT + D", "Discord deafen", discord_shortcut("D"), { locked = tr
 o.bind_hold(
   "KP_Enter",
   "Push-to-talk (unmute mic)",
-  "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0",
+  "omarchy-mic-mode ptt-down",
   "Push-to-talk (mute mic)",
-  "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1",
+  "omarchy-mic-mode ptt-up",
   { locked = true }
 )
-o.bind("CTRL + SHIFT + KP_Enter", "Toggle microphone mute", "omarchy-audio-input-mute", { locked = true })
+o.bind("CTRL + SHIFT + KP_Enter", "Cycle microphone mode (Muted/PTT/On)", "omarchy-mic-mode cycle", { locked = true })
 o.bind("SUPER + M", "Spotify", { omarchy = "spotify" })
 o.bind("SUPER + SHIFT + ALT + M", "Music TUI (cliamp)", { tui = "cliamp", focus = true })
 
