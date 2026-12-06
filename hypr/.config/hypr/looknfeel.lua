@@ -32,6 +32,38 @@ o.window("xfreerdp", { tile = true })
 o.window({ title = "^(Open File|Save File|Save As|Open Folder)$" }, { float = true })
 o.window({ title = "^(Picture-in-Picture)$" }, { float = true, pin = true, size = "480 270" })
 
+-- Bring minimized windows back to the active workspace when focused from launcher/shortcuts
+local minimized_overlay_open = false
+hl.on("workspace.special_active", function(ws)
+  minimized_overlay_open = ws ~= nil and ws.name == "special:minimized"
+end)
+
+hl.on("window.active", function(window)
+  if not (window and window.workspace and window.workspace.name == "special:minimized") then
+    return
+  end
+  local ws = hl.get_active_workspace()
+  if not (ws and ws.id and ws.id > 0) then
+    return
+  end
+
+  local target = "address:" .. window.address
+  local dest = tostring(ws.id)
+  local tags = window.tags or {}
+  hl.timer(function()
+    for _, tag in ipairs(tags) do
+      if type(tag) == "string" and tag:match("^omarchy%-minimized%-from%-%d+$") then
+        hl.dispatch(hl.dsp.window.tag({ tag = "-" .. tag, window = target }))
+      end
+    end
+    hl.dispatch(hl.dsp.window.move({ workspace = dest, follow = false, window = target }))
+    if minimized_overlay_open then
+      hl.dispatch(hl.dsp.workspace.toggle_special("minimized"))
+    end
+    hl.dispatch(hl.dsp.focus({ window = target }))
+  end, { timeout = 1, type = "oneshot" })
+end)
+
 -- Opt another application in to Omarchy's standard transparency.
 -- Find its class with: hyprctl clients
 -- o.transparent_window("my-app")

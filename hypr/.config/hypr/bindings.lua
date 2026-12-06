@@ -111,7 +111,7 @@ o.bind("SUPER + CTRL + TAB", "Former workspace", hl.dsp.focus({ workspace = "pre
 
 -- ─── 5. Scratchpad ───────────────────────────────────────────────────────────
 o.bind("SUPER + SHIFT + M", "Minimize window to the dock", "omarchy-window-minimize")
-o.bind("SUPER + CTRL + M", "Toggle minimized windows", hl.dsp.workspace.toggle_special("minimized"))
+o.bind("SUPER + CTRL + M", "Restore minimized windows on workspace", "omarchy-window-minimize --restore")
 o.bind("SUPER + S", "Toggle Scratchpad", hl.dsp.workspace.toggle_special("scratchpad"))
 o.bind("SUPER + ALT + S", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
 o.bind("SUPER + SHIFT + RETURN", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
@@ -306,6 +306,7 @@ o.bind("SUPER + CTRL + ALT + W", "Toggle weather notification", "omarchy-notific
 o.bind_toggle("SUPER + CTRL + N", "Toggle nightlight", "nightlight")
 o.bind_toggle("SUPER + CTRL + I", "Toggle locking on idle", "idle")
 o.bind_toggle("SUPER + CTRL + COMMA", "Toggle silencing notifications", "notification-silencing")
+o.bind("SUPER + CTRL + G", "Toggle glassy windows", "omarchy-hyprland-toggle window-glassy")
 o.bind("SUPER + SHIFT + ALT + COMMA", "Open notification history", "omarchy-shell notifications showHistory")
 
 -- Transcode & Voxtype

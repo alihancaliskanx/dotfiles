@@ -40,6 +40,7 @@ if glassy_toggle then
   o.window("^discord$", { opacity = "0.85 0.80" })
   o.window("^org\\.kde\\.dolphin$", { opacity = "0.85 0.80" })
   o.window("^Spotify$", { opacity = "0.85 0.80" })
+  o.window("^zen$", { opacity = "1.0 1.0" })
 end
 
 -- [key-visualizer] capture hook (managed by the plugin; safe to remove)

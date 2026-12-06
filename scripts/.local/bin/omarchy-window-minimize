@@ -1,6 +1,34 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ ${1:-} == "--restore" ]]; then
+  WORKSPACE=$(hyprctl activeworkspace -j | jq -r '.id // empty')
+  [[ $WORKSPACE =~ ^[0-9]+$ ]] || exit 0
+  TAG="omarchy-minimized-from-$WORKSPACE"
+
+  mapfile -t ADDRESSES < <(
+    hyprctl clients -j | jq -r --arg tag "$TAG" '
+      .[]
+      | select(.workspace.name == "special:minimized" and ((.tags // []) | index($tag) != null))
+      | .address
+    '
+  )
+
+  (( ${#ADDRESSES[@]} > 0 )) || exit 0
+
+  LAST_ADDR=""
+  for addr in "${ADDRESSES[@]}"; do
+    hyprctl dispatch "hl.dsp.window.tag({ tag = \"-$TAG\", window = \"address:$addr\" })" >/dev/null
+    hyprctl dispatch "hl.dsp.window.move({ workspace = \"$WORKSPACE\", follow = false, window = \"address:$addr\" })" >/dev/null
+    LAST_ADDR="$addr"
+  done
+
+  if [[ -n "$LAST_ADDR" ]]; then
+    hyprctl dispatch "hl.dsp.focus({ window = \"address:$LAST_ADDR\" })" >/dev/null
+  fi
+  exit 0
+fi
+
 if [[ -n ${1:-} ]]; then
   ADDRESS=$1
   WORKSPACE=$(hyprctl clients -j | jq -r --arg address "$ADDRESS" 'first(.[] | select(.address == $address) | .workspace.id) // empty')
