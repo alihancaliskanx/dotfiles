@@ -45,6 +45,7 @@ o.bind_hold(
   "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1",
   { locked = true }
 )
+o.bind("CTRL + SHIFT + KP_Enter", "Toggle microphone mute", "omarchy-audio-input-mute", { locked = true })
 o.bind("SUPER + M", "Spotify", { omarchy = "spotify" })
 o.bind("SUPER + SHIFT + ALT + M", "Music TUI (cliamp)", { tui = "cliamp", focus = true })
 
