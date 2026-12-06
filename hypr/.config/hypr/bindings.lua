@@ -37,6 +37,14 @@ end
 o.bind("SUPER + D", "Discord", { launch = "discord", focus = "^discord$" })
 o.bind("SUPER + ALT + M", "Discord mute", discord_shortcut("M"), { locked = true })
 o.bind("SUPER + ALT + D", "Discord deafen", discord_shortcut("D"), { locked = true })
+o.bind_hold(
+  "KP_Enter",
+  "Push-to-talk (unmute mic)",
+  "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 0",
+  "Push-to-talk (mute mic)",
+  "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ 1",
+  { locked = true }
+)
 o.bind("SUPER + M", "Spotify", { omarchy = "spotify" })
 o.bind("SUPER + SHIFT + ALT + M", "Music TUI (cliamp)", { tui = "cliamp", focus = true })
 
