@@ -318,12 +318,22 @@ o.bind_toggle("SUPER + CTRL + COMMA", "Toggle silencing notifications", "notific
 o.bind("SUPER + CTRL + G", "Toggle glassy windows", "omarchy-hyprland-toggle window-glassy")
 o.bind("SUPER + SHIFT + ALT + COMMA", "Open notification history", "omarchy-shell notifications showHistory")
 
--- Transcode & Voxtype
+-- Transcode & Dictation
 o.bind("SUPER + CTRL + PERIOD", "Transcode menu", "omarchy-transcode")
-if o.cmd_present("voxtype") then
-  o.bind("SUPER + CTRL + X", "Toggle dictation", "voxtype record toggle")
-  o.bind("F9", "Start dictation (push-to-talk)", "voxtype record start")
-  o.bind("F9", "Stop dictation (push-to-talk)", "voxtype record stop", { release = true })
+local dictation_file = io.open(require("default.hypr.paths").config_home .. "/omarchy/defaults/dictation", "r")
+local dictation_backend = dictation_file and dictation_file:read("*l")
+if dictation_file then
+  dictation_file:close()
+end
+if dictation_backend and dictation_backend:match("^[a-z0-9][a-z0-9-]*$") and o.cmd_present(dictation_backend) then
+  o.bind("SUPER + CTRL + X", "Toggle dictation", "omarchy-dictation toggle")
+  o.bind_hold(
+    "F9",
+    "Start dictation (push-to-talk)",
+    "omarchy-dictation start",
+    "Stop dictation (push-to-talk)",
+    "omarchy-dictation stop"
+  )
 end
 
 -- Zoom factor controls

@@ -23,7 +23,7 @@
 	defaultBranch = main
 [user]
 	name = alihancaliskanx
-	email = alihancaliskan@workmail.com
+	email = 53307132+alihancaliskanx@users.noreply.github.com
 	signingkey = ~/.ssh/anahtar.pub
 [push]
   autoSetupRemote = true

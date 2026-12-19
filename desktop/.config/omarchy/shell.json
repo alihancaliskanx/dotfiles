@@ -137,10 +137,10 @@
     "pinned": [
       "Alacritty",
       "zen",
-      "matlab_R2026b",
-      "X",
-      "YouTube"
+      "spotify",
+      "discord"
     ],
+    "position": "bottom",
     "visibility": "hidden"
   },
   "idle": {
