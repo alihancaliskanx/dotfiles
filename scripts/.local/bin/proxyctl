@@ -370,14 +370,24 @@ HOSTS = (
     "discord.new",
     "discordsays.com",
 )
+BYPASS_HOSTS = (
+    "ppy.sh",
+)
 AUTO_HOSTS = set()
 AUTO_HOSTS_MAX = 500
+PROBE_TIMEOUT = 7.0
+RETRY_TIMEOUT = 8.0
+
+def sni_in(sni, hosts):
+    if not sni:
+        return False
+    s = sni.lower().rstrip(".")
+    return any(s == h or s.endswith("." + h) for h in hosts)
 
 def host_matches(sni):
     if not sni:
         return False
-    s = sni.lower().rstrip(".")
-    return s in AUTO_HOSTS or any(s == h or s.endswith("." + h) for h in HOSTS)
+    return sni.lower().rstrip(".") in AUTO_HOSTS or sni_in(sni, HOSTS)
 
 def parse_sni(data):
     if len(data) < 43 or data[0] != 0x16 or data[1] != 0x03:
@@ -493,10 +503,10 @@ async def handle(cr, cw):
         ur, uw = await connect_marked(dst_ip, dst_port)
         uw.write(first)
         await uw.drain()
-        if sni:
+        if sni and not sni_in(sni, BYPASS_HOSTS):
             resp = b""
             try:
-                resp = await asyncio.wait_for(ur.read(16384), timeout=3.0)
+                resp = await asyncio.wait_for(ur.read(16384), timeout=PROBE_TIMEOUT)
             except (ConnectionResetError, BrokenPipeError, TimeoutError, asyncio.TimeoutError):
                 resp = b""
             if resp:
@@ -514,7 +524,7 @@ async def handle(cr, cw):
             ur, uw = await connect_marked(dst_ip, dst_port)
             uw.write(split_tls(first, 2))
             await uw.drain()
-            resp = await asyncio.wait_for(ur.read(16384), timeout=5.0)
+            resp = await asyncio.wait_for(ur.read(16384), timeout=RETRY_TIMEOUT)
             if not resp:
                 return
             if resp[0] == 0x16 and len(AUTO_HOSTS) < AUTO_HOSTS_MAX:
