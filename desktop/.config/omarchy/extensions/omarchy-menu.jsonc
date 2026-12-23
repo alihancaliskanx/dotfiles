@@ -1,21 +1,14 @@
 {
-  "setup.default.agent.gemini": {"when": "false"},
-  "setup.default.agent.antigravity": {
-    "icon": "󰚩",
-    "label": "Antigravity",
-    "checked": "[[ \"$(omarchy-default-agent)\" == \"antigravity\" ]]",
-    "action": "omarchy-default-agent antigravity"
-  },
   "trigger.toggle.startup-layout-on": {
     "icon": "󰖲",
     "label": "Startup Layout On",
-    "when": "[[ \"$(startup-layout status)\" == \"off\" ]]",
+    "when": "[[ -e \"${XDG_STATE_HOME:-$HOME/.local/state}/startup-layout/disabled\" ]]",
     "action": "startup-layout toggle"
   },
   "trigger.toggle.startup-layout-off": {
     "icon": "󰖲",
     "label": "Startup Layout Off",
-    "when": "[[ \"$(startup-layout status)\" == \"on\" ]]",
+    "when": "[[ ! -e \"${XDG_STATE_HOME:-$HOME/.local/state}/startup-layout/disabled\" ]]",
     "action": "startup-layout toggle"
   }
 }

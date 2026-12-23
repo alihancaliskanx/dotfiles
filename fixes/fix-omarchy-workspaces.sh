@@ -79,7 +79,7 @@ BarWidget {
   }
 
   FileView {
-    path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/omarchy/monitor-workspaces"
+    path: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/omarchy/monitors/workspaces"
     watchChanges: true
     printErrors: false
     onFileChanged: reload()
@@ -134,13 +134,30 @@ BarWidget {
     return ids.concat(guests)
   }
 
+  function dispatch(expression) {
+    Hyprland.dispatch(expression)
+  }
+
   function focusWorkspace(id) {
-    if (!root.bar) return
     if (root.blockOf(id) === root.block) {
-      root.bar.run("hyprctl dispatch " + Util.shellQuote("o.workspaces.focus(" + root.slotOf(id) + ", \"" + root.monitorName + "\")"))
+      root.dispatch("o.workspaces.focus(" + root.slotOf(id) + ", \"" + root.monitorName + "\")")
     } else {
-      root.bar.run("hyprctl dispatch " + Util.shellQuote("hl.dsp.focus({ workspace = \"" + id + "\" })"))
+      root.dispatch("hl.dsp.focus({ workspace = \"" + id + "\" })")
     }
+  }
+
+  property real wheelAccumulator: 0
+
+  function scrollWorkspaces(delta) {
+    var wheel = Util.wheelSteps(root.wheelAccumulator, delta)
+    root.wheelAccumulator = wheel.remainder
+    if (wheel.steps === 0) return
+
+    var ids = root.workspaceIds()
+    var index = ids.indexOf(root.activeWorkspaceId())
+    if (index === -1) return
+    var target = ids[Util.clamp(index - wheel.steps, 0, ids.length - 1)]
+    if (target !== ids[index]) root.focusWorkspace(target)
   }
 
   Connections {
@@ -192,6 +209,7 @@ BarWidget {
         fixedWidth: root.vertical ? root.barSize : Style.space(20)
         fixedHeight: root.barSize
         onPressed: function() { root.focusWorkspace(modelData) }
+        onWheelMoved: function(delta) { root.scrollWorkspaces(delta) }
       }
     }
   }

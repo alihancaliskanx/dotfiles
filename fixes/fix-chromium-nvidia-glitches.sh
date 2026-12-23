@@ -21,13 +21,23 @@ mkdir -p "$HOME/.config"
 # are edited in place: what is missing is added and every other line is kept.
 
 add_missing_lines() {
-    local file="$1" line
+    local file="$1" line feat existing
     shift
     [ -e "$file" ] || : > "$file"
     if [ -s "$file" ] && [ -n "$(tail -c 1 "$file")" ]; then
         echo >> "$file"
     fi
     for line in "$@"; do
+        if [[ "$line" == --enable-features=* ]]; then
+            feat="${line#--enable-features=}"
+            if grep -qE '^--enable-features=' "$file"; then
+                existing="$(grep -m1 -E '^--enable-features=' "$file")"
+                if [[ ",${existing#--enable-features=}," != *",$feat,"* ]]; then
+                    sed -i --follow-symlinks "0,/^--enable-features=/{s|^--enable-features=.*|${existing},${feat}|}" "$file"
+                fi
+                continue
+            fi
+        fi
         grep -qxF -- "$line" "$file" || printf '%s\n' "$line" >> "$file"
     done
 }

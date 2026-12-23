@@ -24,10 +24,14 @@ echo ""
 "$SCRIPT_DIR/fix-key-visualizer-turkish.sh"
 echo ""
 
-"$SCRIPT_DIR/fix-debtap-grep.sh"
-echo ""
+if command -v debtap &>/dev/null; then
+  "$SCRIPT_DIR/fix-debtap-grep.sh"
+  echo ""
+fi
 
-"$SCRIPT_DIR/fix-tuxedo-control-center.sh"
-echo ""
+if command -v yay &>/dev/null; then
+  "$SCRIPT_DIR/fix-tuxedo-control-center.sh"
+  echo ""
+fi
 
 echo "=== All fixes applied successfully! ==="

@@ -1,16 +1,27 @@
 #!/bin/bash
-DIR="$1"
-ACTIVE=$(hyprctl activewindow -j)
-IS_FULLSCREEN=$(jq -r '.fullscreen // 0' <<< "$ACTIVE")
+set -euo pipefail
 
-# If window is maximized (1), fullscreen (2), or both (3), use smooth cycle_next
+DIR="${1:-}"
+case "$DIR" in
+    l | r | u | d) ;;
+    *) exit 1 ;;
+esac
+
+ACTIVE=$(hyprctl activewindow -j)
+IS_FULLSCREEN=$(jq -r '.fullscreen // 0' <<<"$ACTIVE")
+
 if [ "$IS_FULLSCREEN" = "1" ] || [ "$IS_FULLSCREEN" = "2" ] || [ "$IS_FULLSCREEN" = "3" ]; then
     if [ "$DIR" = "l" ] || [ "$DIR" = "u" ]; then
-        hyprctl eval "hl.dispatch(hl.dsp.window.cycle_next({ next = false }))"
+        if [ "$IS_FULLSCREEN" = "1" ]; then
+            hyprctl dispatch "hl.dsp.window.alter_zorder({ mode = 'bottom' })" >/dev/null
+        fi
+        hyprctl dispatch "hl.dsp.window.cycle_next({ next = false })" >/dev/null
     else
-        hyprctl eval "hl.dispatch(hl.dsp.window.cycle_next())"
+        hyprctl dispatch "hl.dsp.window.cycle_next()" >/dev/null
+        if [ "$IS_FULLSCREEN" = "1" ]; then
+            hyprctl dispatch "hl.dsp.window.bring_to_top()" >/dev/null
+        fi
     fi
 else
-    # Otherwise use standard directional focus
-    hyprctl eval "hl.dispatch(hl.dsp.focus({ direction = '$DIR' }))"
+    hyprctl dispatch "hl.dsp.focus({ direction = '$DIR' })" >/dev/null
 fi

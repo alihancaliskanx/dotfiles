@@ -17,6 +17,7 @@ if [[ -n $SSH_CONNECTION ]]; then
 else
   export EDITOR='nvim'
 fi
+export SUDO_EDITOR="$EDITOR"
 
 export ARCHFLAGS="-arch $(uname -m)"
 
@@ -29,7 +30,9 @@ export TERMINAL=alacritty
 # scripts that read $FILEMANAGER instead of calling xdg-open.
 export FILEMANAGER=dolphin
 
-export PATH="$HOME/.local/bin:$PATH"
+# Keep ~/.local/bin ahead of /usr/bin, while keeping Omarchy's agent-accounts
+# wrappers ahead of ~/.local/bin so account switching works cleanly.
+export PATH="$HOME/.local/state/omarchy/agent-accounts/bin:$HOME/.local/bin:$PATH"
 
 # aurapilot autotest and gcc-arm toolchain
 [ -d "$HOME/Documents/Code/aura_dev_enviroment/aurapilot/Tools/autotest" ] \

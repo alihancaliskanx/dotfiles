@@ -62,13 +62,18 @@ end
 local STATE_FILE = runtime and (runtime .. "/omarchy-key-visualizer.json") or nil
 local SUPER_FLAG = runtime and (runtime .. "/omarchy-key-visualizer-super") or nil
 
+local hardened = {}
+
 local function secure_write(path, content)
   if not runtime or (path ~= STATE_FILE and path ~= SUPER_FLAG) then return false end
   local f = io.open(path, "w")
   if not f then return false end
   f:write(content)
   f:close()
-  os.execute("chmod 600 " .. shell_quote(path) .. " 2>/dev/null")
+  if not hardened[path] then
+    os.execute("chmod 600 " .. shell_quote(path) .. " 2>/dev/null")
+    hardened[path] = true
+  end
   return true
 end
 

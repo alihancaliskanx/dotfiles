@@ -1,5 +1,24 @@
 #!/bin/bash
+set -euo pipefail
+
 action="${1:-PlayPause}"
-for player in $(dbus-send --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListNames | grep org.mpris.MediaPlayer2 | awk -F'"' '{print $2}'); do
-    dbus-send --print-reply --dest="$player" /org/mpris/MediaPlayer2 "org.mpris.MediaPlayer2.Player.$action" "${@:2}" > /dev/null 2>&1
+mapfile -t players < <(
+    dbus-send --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListNames 2>/dev/null |
+        grep 'org.mpris.MediaPlayer2' | awk -F'"' '{print $2}'
+)
+(( ${#players[@]} > 0 )) || exit 0
+
+target=""
+for player in "${players[@]}"; do
+    status=$(dbus-send --print-reply --dest="$player" /org/mpris/MediaPlayer2 \
+        org.freedesktop.DBus.Properties.Get string:org.mpris.MediaPlayer2.Player string:PlaybackStatus 2>/dev/null |
+        awk -F'"' '/string/ {print $2; exit}' || true)
+    if [[ "$status" == "Playing" ]]; then
+        target="$player"
+        break
+    fi
 done
+target="${target:-${players[0]}}"
+
+dbus-send --print-reply --dest="$target" /org/mpris/MediaPlayer2 \
+    "org.mpris.MediaPlayer2.Player.$action" "${@:2}" >/dev/null 2>&1 || true

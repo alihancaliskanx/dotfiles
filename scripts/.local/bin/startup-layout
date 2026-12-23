@@ -23,7 +23,11 @@ ENTRIES=(
 is_enabled() { [ ! -e "$STATE_FILE" ]; }
 
 notify() {
-    command -v notify-send >/dev/null && notify-send -a "Startup Layout" "$1" "${2:-}" >/dev/null 2>&1 || true
+    if command -v omarchy-notification-send >/dev/null; then
+        omarchy-notification-send -g "󰖲" "$1" "${2:-}" >/dev/null 2>&1 || true
+    elif command -v notify-send >/dev/null; then
+        notify-send -a "Startup Layout" "$1" "${2:-}" >/dev/null 2>&1 || true
+    fi
 }
 
 find_window() {
@@ -40,8 +44,10 @@ move_to_ws() {
 }
 
 exec_on_ws() {
-    local ws="$1" cmd="$2"
-    hyprctl dispatch "hl.dsp.exec_cmd(\"$cmd\", { workspace = \"$ws silent\" })" >/dev/null 2>&1
+    local ws="$1" cmd="$2" escaped
+    escaped="${cmd//\\/\\\\}"
+    escaped="${escaped//\"/\\\"}"
+    hyprctl dispatch "hl.dsp.exec_cmd(\"$escaped\", { workspace = \"$ws silent\" })" >/dev/null 2>&1
 }
 
 launch_entry() {

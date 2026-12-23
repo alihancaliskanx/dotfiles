@@ -14,20 +14,26 @@ export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 
 # ── zsh-autocomplete (live completion dropdown as you type) ──────────────────
 # Per the README, zsh-autocomplete MUST be sourced BEFORE compinit and other
-# plugins. It manages its own compinit internally.
-zstyle ':autocomplete:*' min-input 1
-zstyle ':autocomplete:*' delay 0.05
-zstyle ':autocomplete:*' list-lines 16
-zstyle ':autocomplete:*' widget-style menu-select
-if [[ -r "$ZSH/custom/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh" ]]; then
-  source "$ZSH/custom/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
-fi
+# plugins. It manages its own compinit internally. Skip in dumb/non-TTY or
+# terminfo-incomplete environments where terminfo[kcbt] is unset under NO_unset.
+_use_zsh_autocomplete=0
+if [[ ${TERM:-dumb} != dumb && -t 0 && -t 1 && -r "$ZSH/custom/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh" ]]; then
+  zmodload -F zsh/terminfo p:terminfo 2>/dev/null
+  if (( ${+terminfo[kcbt]} )); then
+    _use_zsh_autocomplete=1
+    zstyle ':autocomplete:*' min-input 1
+    zstyle ':autocomplete:*' delay 0.05
+    zstyle ':autocomplete:*' list-lines 16
+    zstyle ':autocomplete:*' widget-style menu-select
+    source "$ZSH/custom/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh"
 
-# Prevent oh-my-zsh from running compinit again (zsh-autocomplete already handles
-# completion) or clobbering ~/.zcompdump with an empty metadata-only file.
-ZSH_DISABLE_COMPFIX=true
-ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/omz-noop.zcompdump"
-function compinit { : ; }
+    # Prevent oh-my-zsh from running compinit again (zsh-autocomplete already handles
+    # completion) or clobbering ~/.zcompdump with an empty metadata-only file.
+    ZSH_DISABLE_COMPFIX=true
+    ZSH_COMPDUMP="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/omz-noop.zcompdump"
+    function compinit { : ; }
+  fi
+fi
 
 plugins=(
     history
@@ -56,9 +62,12 @@ else
   print -u2 "! oh-my-zsh not found ($ZSH) — run dotfiles/install.sh."
 fi
 
-# Restore real compinit in case anything needs it later.
-unfunction compinit 2>/dev/null
-autoload -Uz compinit
+# Restore real compinit if stubbed above.
+if (( _use_zsh_autocomplete )); then
+  unfunction compinit 2>/dev/null
+  autoload -Uz compinit
+fi
+unset _use_zsh_autocomplete
 
 # ── Autosuggestions: always-on in vi-mode ────────────────────────────────────
 # By default vi-mode (bindkey -v) breaks inline ghost-text acceptance.

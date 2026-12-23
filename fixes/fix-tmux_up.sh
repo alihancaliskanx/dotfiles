@@ -1,6 +1,8 @@
 #!/bin/bash
 # fixes/fix-tmux_up.sh
-# Creates the "tmux_up" configuration with HOME, CODE, and AURA sessions.
+# Creates the "tmux_up" configuration with HOME, AURA, CODE, and HACK sessions.
+
+set -euo pipefail
 
 echo "Setting up tmux_up..."
 
@@ -54,18 +56,4 @@ EOF
 
 chmod +x ~/.local/bin/omarchy-launch-terminal-tmux_up
 
-# 3. Modify the hyprland bindings in dotfiles
-# The file is a symlink into the dotfiles repo, wherever that is cloned;
-# --follow-symlinks edits the tracked file instead of replacing the link.
-BINDINGS_FILE="$HOME/.config/hypr/bindings.lua"
-
-if [ -f "$BINDINGS_FILE" ]; then
-  # Replace the existing Herdr shortcut with the new tmux_up wrapper
-  sed -i --follow-symlinks 's/o.bind("SUPER + CTRL + RETURN", "Herdr", { omarchy = "terminal-herdr" })/o.bind("SUPER + CTRL + RETURN", "Tmux Up", "omarchy-launch-terminal-tmux_up")/g' "$BINDINGS_FILE"
-  echo "Updated hyprland bindings in $BINDINGS_FILE"
-else
-  echo "Could not find $BINDINGS_FILE"
-fi
-
 echo "Done! The tmux_up script has been installed."
-echo "Please reload your Hyprland configuration or restart Hyprland to apply the shortcut."

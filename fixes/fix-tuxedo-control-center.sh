@@ -24,19 +24,5 @@ yay -S --needed --noconfirm tuxedo-control-center-bin tuxedo-drivers-nocompatche
 echo -e "${INFO} Enabling and starting tccd service..."
 sudo systemctl enable --now tccd.service 2>/dev/null || echo -e "${WARNING} Service tccd not found or failed to start."
 
-echo -e "${INFO} Configuring autostart..."
-mkdir -p "$HOME/.config/autostart"
-cat << 'EOF' > "$HOME/.config/autostart/tuxedo-control-center.desktop"
-[Desktop Entry]
-Name=TUXEDO Control Center
-Comment=TUXEDO Control Center Tray
-Exec=tuxedo-control-center
-Terminal=false
-Type=Application
-Icon=tuxedo-control-center
-Categories=System;Utility;
-X-GNOME-Autostart-enabled=true
-EOF
-
-echo -e "${SUCCESS} Tuxedo Control Center and keyboard backlight drivers installed, and set to autostart!"
+echo -e "${SUCCESS} Tuxedo Control Center and keyboard backlight drivers installed!"
 echo -e "${INFO} Please note: You may need to reboot your system for the DKMS drivers to fully load."

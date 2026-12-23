@@ -81,9 +81,9 @@ alias d='docker'
 # ── applications ─────────────────────────────────────────────────────────────
 alias goo=google
 alias code_path='cd ~/Documents/Code'
-alias qgc='~/Documents/Code/qgroundcontrol/build/Release/QGroundControl > /dev/null 2>&1 &'
+alias qgc='/usr/bin/qgroundcontrol > /dev/null 2>&1 &'
 alias stmcube='pc $HOME/st/stm32cubeide_1.19.0/stm32cubeide_wayland'
-alias mavproxy='~/.mavproxy_env/bin/mavproxy.py'
+alias mavproxy='~/venv-ardupilot/bin/mavproxy.py'
 # ── local llm (qwen-local) ─────────────────────────────────────────────────
 [[ -f "$HOME/Local-LLM-Unsensored/qwen.zsh" ]] && source "$HOME/Local-LLM-Unsensored/qwen.zsh"
 

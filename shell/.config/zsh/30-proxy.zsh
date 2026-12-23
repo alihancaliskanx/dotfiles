@@ -38,7 +38,6 @@ alias torb='proxyctl browser'               # Tor Browser over the system Tor
 # ── proxychains ──────────────────────────────────────────────────────────────
 alias pc='proxychains'
 alias pct='proxychains -f ~/.proxychains/tor.conf'   # through Tor (SOCKS5 9050)
-alias vmproxy='sudo /usr/local/bin/vm-proxy'         # VM proxy: on/off/status/test
 
 # ── proxy config files ───────────────────────────────────────────────────────
 alias pconfig='sudo nvim /etc/proxychains.conf'

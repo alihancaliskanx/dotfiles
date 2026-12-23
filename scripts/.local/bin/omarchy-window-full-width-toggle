@@ -1,15 +1,14 @@
 #!/bin/bash
+set -euo pipefail
 
-# Get active window and logical monitor width
 ACTIVE=$(hyprctl activewindow -j)
-CURRENT_WIDTH=$(jq -r '.size[0] // empty' <<< "$ACTIVE")
-MONITOR_ID=$(jq -r '.monitor // empty' <<< "$ACTIVE")
+CURRENT_WIDTH=$(jq -r '.size[0] // empty' <<<"$ACTIVE")
+MONITOR_ID=$(jq -r '.monitor // empty' <<<"$ACTIVE")
 if [ -z "$CURRENT_WIDTH" ] || [ -z "$MONITOR_ID" ]; then
     exit 0
 fi
 
 MONITOR_WIDTH=$(hyprctl monitors -j | jq -r --arg id "$MONITOR_ID" '.[] | select(.id == ($id | tonumber)) | ((.width / (.scale // 1)) | floor)')
-
 if [ -z "$MONITOR_WIDTH" ] || [ "$MONITOR_WIDTH" -le 0 ]; then
     exit 1
 fi
@@ -17,19 +16,21 @@ fi
 THRESHOLD=$((MONITOR_WIDTH * 90 / 100))
 
 if [ "$CURRENT_WIDTH" -ge "$THRESHOLD" ]; then
-    # Window is full width (or near). Restore it.
     omarchy-hyprland-window-width restore
 else
-    # Save the current width
-    omarchy-hyprland-window-width save >/dev/null 2>&1
-    
-    # Expand to full width.
-    # First try scrolling layout's fit_into_view, which properly consumes the width regardless of position!
-    hyprctl dispatch "hl.dsp.layout('fit_into_view')"
-    
-    # Fallback to huge relative resize if layout is dwindle or fit_into_view failed
-    hyprctl dispatch "hl.dsp.window.resize({ x = 9999, y = 0, relative = true })"
-    # To workaround the right-edge issue in dwindle, we can also resize massively negative? No, that shrinks.
-    # Actually, in dwindle, you can't easily expand the left edge of a right-most window using resizeactive.
-    # But fit_into_view works perfectly for scrolling layout!
+    omarchy-hyprland-window-width save >/dev/null 2>&1 || true
+
+    LAYOUT=$(omarchy-hyprland-workspace-layout-current 2>/dev/null || echo "dwindle")
+    if [ "$LAYOUT" = "scrolling" ]; then
+        hyprctl dispatch "hl.dsp.layout('colresize 1.0')" >/dev/null
+    else
+        # Probe resize direction in dwindle (right-side splits grow with negative x)
+        hyprctl dispatch "hl.dsp.window.resize({ x = 10, y = 0, relative = true })" >/dev/null
+        PROBED_WIDTH=$(hyprctl activewindow -j | jq -r '.size[0] // 0')
+        if [ "$PROBED_WIDTH" -ge "$CURRENT_WIDTH" ]; then
+            hyprctl dispatch "hl.dsp.window.resize({ x = 9999, y = 0, relative = true })" >/dev/null
+        else
+            hyprctl dispatch "hl.dsp.window.resize({ x = -9999, y = 0, relative = true })" >/dev/null
+        fi
+    fi
 fi

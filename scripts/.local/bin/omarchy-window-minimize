@@ -49,8 +49,19 @@ fi
 hyprctl dispatch "hl.dsp.window.tag({ tag = \"+omarchy-minimized-from-$WORKSPACE\", window = \"address:$ADDRESS\" })" >/dev/null
 hyprctl dispatch "hl.dsp.window.move({ workspace = \"special:minimized\", follow = false, window = \"address:$ADDRESS\" })" >/dev/null
 
-# Avoid dispatching focus to the same workspace, which triggers workspace_back_and_forth.
-CURRENT_WORKSPACE=$(hyprctl activeworkspace -j | jq -r '.id // empty')
-if [[ "$CURRENT_WORKSPACE" != "$WORKSPACE" ]]; then
+# Leave focus on the original workspace without triggering workspace_back_and_forth.
+OTHER_ADDR=$(hyprctl clients -j | jq -r --arg ws "$WORKSPACE" --arg addr "$ADDRESS" '
+  first(.[] | select((.workspace.id | tostring) == $ws and .address != $addr and .mapped == true)) | .address // empty
+')
+if [[ -n "$OTHER_ADDR" ]]; then
+  hyprctl dispatch "hl.dsp.focus({ window = \"address:$OTHER_ADDR\" })" >/dev/null
+else
+  BACK_AND_FORTH=$(hyprctl getoption binds:workspace_back_and_forth -j | jq -r '.int // 0')
+  if [[ "$BACK_AND_FORTH" == "1" ]]; then
+    hyprctl keyword binds:workspace_back_and_forth false >/dev/null
+  fi
   hyprctl dispatch "hl.dsp.focus({ workspace = \"$WORKSPACE\" })" >/dev/null
+  if [[ "$BACK_AND_FORTH" == "1" ]]; then
+    hyprctl keyword binds:workspace_back_and_forth true >/dev/null
+  fi
 fi

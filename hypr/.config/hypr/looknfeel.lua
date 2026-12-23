@@ -60,6 +60,7 @@ hl.on("window.active", function(window)
     if minimized_overlay_open then
       hl.dispatch(hl.dsp.workspace.toggle_special("minimized"))
     end
+    hl.dispatch(hl.dsp.window.alter_zorder({ mode = "top", window = target }))
     hl.dispatch(hl.dsp.focus({ window = target }))
   end, { timeout = 1, type = "oneshot" })
 end)

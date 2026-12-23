@@ -20,27 +20,34 @@ require("hypr.autostart")
 require("default.hypr.toggles")
 
 -- Runs after default.hypr.toggles so window-glassy.lua does not reset blur values.
-local state_home = os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")
-local glassy_toggle = io.open(state_home .. "/omarchy/toggles/hypr/window-glassy.lua", "r")
+local paths = require("default.hypr.paths")
+local glassy_toggle = io.open(paths.state_home .. "/omarchy/toggles/hypr/window-glassy.lua", "r")
 if glassy_toggle then
   glassy_toggle:close()
-  hl.config({
-    decoration = {
-      blur = {
-        size = 6,
-        passes = 3,
+  if not o.software_rendering_defaults() then
+    hl.config({
+      decoration = {
+        blur = {
+          size = 6,
+          passes = 3,
+        },
       },
-    },
-  })
+    })
+  end
+  o.window("^discord$", { opacity = "0.85 0.80" })
+  o.window("^org\\.kde\\.dolphin$", { opacity = "0.85 0.80" })
+  o.window("^Spotify$", { opacity = "0.85 0.80" })
+  o.window({ class = "^zen$", tag = "negative:transparent" }, { opacity = "1.0 1.0" })
+end
+
+local dock_glassy_toggle = io.open(paths.state_home .. "/omarchy/toggles/hypr/dock-glassy.lua", "r")
+if dock_glassy_toggle then
+  dock_glassy_toggle:close()
   hl.layer_rule({
     match = { namespace = "^omarchy-dock-apps$" },
     blur = true,
     ignore_alpha = 0.3,
   })
-  o.window("^discord$", { opacity = "0.85 0.80" })
-  o.window("^org\\.kde\\.dolphin$", { opacity = "0.85 0.80" })
-  o.window("^Spotify$", { opacity = "0.85 0.80" })
-  o.window("^zen$", { opacity = "1.0 1.0" })
 end
 
 -- [key-visualizer] capture hook (managed by the plugin; safe to remove)

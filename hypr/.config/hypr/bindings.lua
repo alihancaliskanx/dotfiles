@@ -43,7 +43,7 @@ o.bind_hold(
   "omarchy-mic-mode ptt-down",
   "Push-to-talk (mute mic)",
   "omarchy-mic-mode ptt-up",
-  { locked = true }
+  { locked = true, ignore_mods = true }
 )
 o.bind("CTRL + SHIFT + KP_Enter", "Cycle microphone mode (Muted/PTT/On)", "omarchy-mic-mode cycle", { locked = true })
 o.bind("SUPER + M", "Spotify", { omarchy = "spotify" })
@@ -223,16 +223,16 @@ o.bind("SUPER + mouse:272", "Move window", hl.dsp.window.drag(), { mouse = true 
 o.bind("SUPER + mouse:273", "Resize window", hl.dsp.window.resize(), { mouse = true })
 
 -- ─── 11. Media, Hardware & Volume Controls ───────────────────────────────────
-o.bind("XF86AudioPlay", "Play media", "~/.local/bin/omarchy-media PlayPause", { locked = true })
-o.bind("SUPER + ALT + SPACE", "Play/Pause media", "~/.local/bin/omarchy-media PlayPause", { locked = true })
-o.bind("XF86AudioPause", "Pause media", "~/.local/bin/omarchy-media PlayPause", { locked = true })
-o.bind("XF86AudioNext", "Next track", "~/.local/bin/omarchy-media Next", { locked = true })
-o.bind("XF86AudioPrev", "Previous track", "~/.local/bin/omarchy-media Previous", { locked = true })
+o.bind("XF86AudioPlay", "Play media", { ipc = "media.playPause" }, { locked = true })
+o.bind("SUPER + ALT + SPACE", "Play/Pause media", { ipc = "media.playPause" }, { locked = true })
+o.bind("XF86AudioPause", "Pause media", { ipc = "media.playPause" }, { locked = true })
+o.bind("XF86AudioNext", "Next track", { ipc = "media.next" }, { locked = true })
+o.bind("XF86AudioPrev", "Previous track", { ipc = "media.previous" }, { locked = true })
 
 o.bind("XF86AudioRaiseVolume", "Volume up", "~/.local/bin/omarchy-audio-output-volume raise", { locked = true, repeating = true })
 o.bind("XF86AudioLowerVolume", "Volume down", "~/.local/bin/omarchy-audio-output-volume lower", { locked = true, repeating = true })
 o.bind("XF86AudioMute", "Mute audio", "~/.local/bin/omarchy-audio-output-volume mute-toggle", { locked = true })
-o.bind("XF86AudioMicMute", "Mute microphone", "omarchy-audio-input-mute", { locked = true })
+o.bind("XF86AudioMicMute", "Mute microphone", "omarchy-mic-mode mute-toggle", { locked = true })
 
 o.bind("ALT + XF86AudioRaiseVolume", "Volume up precise (+1%)", "~/.local/bin/omarchy-audio-output-volume +1", { locked = true, repeating = true })
 o.bind("ALT + XF86AudioLowerVolume", "Volume down precise (-1%)", "~/.local/bin/omarchy-audio-output-volume -1", { locked = true, repeating = true })
@@ -263,8 +263,8 @@ o.bind("SUPER + Page_Down", "Volume up", "~/.local/bin/omarchy-audio-output-volu
 o.bind("SUPER + Page_Up", "Volume down", "~/.local/bin/omarchy-audio-output-volume lower", { repeating = true })
 o.bind("SUPER + ALT + Page_Down", "Seek forward 10s", "~/.local/bin/omarchy-media Seek int64:10000000", { repeating = true })
 o.bind("SUPER + ALT + Page_Up", "Seek backward 10s", "~/.local/bin/omarchy-media Seek int64:-10000000", { repeating = true })
-o.bind("SUPER + CTRL + Page_Down", "Next track", "~/.local/bin/omarchy-media Next")
-o.bind("SUPER + CTRL + Page_Up", "Previous track", "~/.local/bin/omarchy-media Previous")
+o.bind("SUPER + CTRL + Page_Down", "Next track", { ipc = "media.next" })
+o.bind("SUPER + CTRL + Page_Up", "Previous track", { ipc = "media.previous" })
 
 -- ─── 12. Omarchy Utilities, Menus & Panels ───────────────────────────────────
 o.bind("SUPER + ESCAPE", "System menu", { menu = "system" })
