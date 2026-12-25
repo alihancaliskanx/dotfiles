@@ -23,7 +23,7 @@ This directory contains scripts that resolve hardware and software incompatibili
   - When the Windows VM window is closed with `Super+W`, the virtual machine starts shutting down in the background, resulting in a *"Failed to start"* error if reopened immediately.
   - The Windows VM window opens in a floating state.
 * **Solution:**
-  - Installs the smart scripts `windows-vm-smart-launch.sh` and `windows-vm-stop.sh`; focuses the window if it's open, starts it in the background if closed, and never shuts it down abruptly.
+  - Installs `windows-vm-smart-launch.sh` and `windows-vm.desktop` (skipping existing symlinks); `windows-vm-stop.sh` is shipped by the `scripts` package.
   - Adds the `o.window("xfreerdp", { tile = true })` window rule to Hyprland's `looknfeel.lua`.
 
 ### 4. `fix-key-visualizer-turkish.sh`
@@ -37,7 +37,6 @@ This directory contains scripts that resolve hardware and software incompatibili
 * **Solution:**
   - Installs `tuxedo-control-center-bin` and `tuxedo-drivers-nocompatcheck-dkms` via AUR.
   - Enables and starts the `tccd.service`.
-  - Configures Tuxedo Control Center to run automatically on startup via `~/.config/autostart`.
 
 ### 6. `fix-debtap-grep.sh`
 * **Issue:** `debtap` uses a regex that grep 3.8+ rejects, so it concludes its package database is empty.
@@ -49,7 +48,7 @@ This directory contains scripts that resolve hardware and software incompatibili
 * **Solution:**
   - Copies `omarchy-audio-output-volume` to `~/.local/bin/` with the limit raised to 150.
   - Rewrites the volume bindings in `~/.config/hypr/bindings.lua` to call that copy by path, because Omarchy's own `bin` directory is ahead of `~/.local/bin` on the compositor's `PATH`.
-  - Clones the `omarchy.audio` shell plugin and raises the slider maximum to 1.5.
+  - Clones or refreshes the `omarchy.audio` shell plugin (`sups.audio`) from `/usr/share/omarchy/shell/plugins/panels/audio/` and raises the output slider maximum to 1.5 (keeping microphone input capped at 1.0).
 * **Note:** the bindings file is a symlink into this repository, so the script edits a tracked file. It writes the path as `~/.local/bin/...`, the way the tracked bindings spell it, so running it on an up-to-date checkout leaves `git diff` empty.
 
 ### 8. `fix-tmux_up.sh`
@@ -63,15 +62,7 @@ This directory contains scripts that resolve hardware and software incompatibili
 * **Solution:**
   - Copies `DaVinciResolve.desktop` to `~/.local/share/applications/` and rewrites its `Exec` line to run on the NVIDIA GPU through XWayland.
 
-### 10. `fix-antigravity-agent.sh`
-* **Issue:** Antigravity is not among the agents Omarchy's menu offers as the default.
-* **Solution:**
-  - Adds the entry to `~/.config/omarchy/extensions/omarchy-menu.jsonc` and installs an `omarchy-default-agent` wrapper in `~/.local/bin/` that knows about it.
-
-### 11. `remove-old-gemini.sh`
-* Uninstalls the `gemini` CLI that was installed through `mise` and removes its wrapper from `~/.local/bin/`.
-
-### 12. `fix-matlab-installer.sh`
+### 10. `fix-matlab-installer.sh`
 * **Issue:** The MATLAB installer segfaults on Arch-based systems, once while reading the CPUID vendor string (a fault at `0x6c65746e`) and once in GnuTLS.
 * **Solution:**
   - Extracts the installer zip given as its argument to `/tmp/matlab_installer`.
@@ -122,8 +113,6 @@ This directory contains scripts that resolve hardware and software incompatibili
 ./fixes/fix-volume-150.sh
 ./fixes/fix-tmux_up.sh
 ./fixes/fix-davinci-resolve.sh
-./fixes/fix-antigravity-agent.sh
-./fixes/remove-old-gemini.sh
 ./fixes/fix-matlab-installer.sh ~/Downloads/matlab_R2026b_Linux.zip
 ./fixes/fix-robodk-browser.sh
 ./fixes/fix-plugin-color-import.sh

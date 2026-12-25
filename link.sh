@@ -56,10 +56,9 @@ EXTRA_PACKAGES=(gtk)
 # falls back to stock *light* Breeze. One symlink for the package root keeps
 # every file inside it. Nothing under these paths may be a symlink either.
 #
-# The terminal directories are here for another reason: Omarchy's text-size
-# command edits alacritty.toml and ghostty's config with plain `sed -i`, which
-# replaces a per-file symlink with a real copy. Inside a linked directory the
-# rewritten file lands in the repo instead.
+# The terminal directories are linked as directories so any in-place tool edits
+# (including older plain `sed -i` runs) land in the repo instead of replacing a
+# per-file symlink with a real copy.
 LINK_AS_DIR=(
     .local/share/plasma/look-and-feel/my-dotfiles
     .local/share/wallpapers/StarrySky

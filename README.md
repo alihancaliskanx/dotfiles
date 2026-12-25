@@ -81,10 +81,10 @@ Omarchy's own examples, inert until renamed), and `branding/`. Its `.gitignore`
 keeps `themes/` and `plugins/` out — both are installed by Omarchy and are not
 this repo's to version.
 
-`~/.config/omarchy/shell.toml` is deliberately not tracked. `omarchy display
-text size` rewrites it with `mv`, and the shell watches it for the change; a
-symlink there is replaced by a real file while the shell keeps watching the
-link's old target, so the new size never shows until the shell restarts.
+`~/.config/omarchy/shell.toml` is tracked for `[menu]` styling overrides and
+`[font] base-size`. Omarchy 4.6+ writes it in place (`cat >`), so
+`omarchy display text size` updates the repo file through the symlink instead of
+breaking it.
 
 `shell.json` is written by the shell's settings pages. When it shows up as a
 conflict in `./link.sh status`, there is a real file where the symlink should
@@ -101,14 +101,15 @@ assuming a US layout, the Windows VM dying when its window closes. They write
 into `$HOME` and some of them patch files Omarchy owns, so an Omarchy update can
 undo one and it has to be run again. `fixes/README.md` has the list;
 `fixes/run-all.sh` runs six of them, and the rest (`fix-tmux_up.sh`,
-`fix-volume-150.sh`, `fix-davinci-resolve.sh`, `fix-antigravity-agent.sh`,
-`remove-old-gemini.sh`, `fix-matlab-installer.sh`, `fix-robodk-browser.sh`,
-`fix-plugin-color-import.sh`, `fix-nvidia-hibernate.sh`) are run one at a time.
+`fix-volume-150.sh`, `fix-davinci-resolve.sh`, `fix-matlab-installer.sh`,
+`fix-robodk-browser.sh`, `fix-plugin-color-import.sh`, `fix-nvidia-hibernate.sh`)
+are run one at a time.
 `fix-debtap-grep.sh`, `fix-tuxedo-control-center.sh` and
 `fix-nvidia-hibernate.sh` use sudo.
 
 `themes/install-rainynight.sh` hands the theme submodule's repository to
-`omarchy theme install`; `omarchy theme set omarchy-rainynight-theme` applies it.
+`omarchy theme install` (which strips `omarchy-`/`-theme` and applies it as
+`rainynight`; `omarchy theme set rainynight` re-applies it).
 
 ---
 
@@ -171,7 +172,7 @@ Example: `desktop/.config/omarchy/shell.json` → `~/.config/omarchy/shell.json`
 | `xdg`      | `mimeapps.list` — which application opens which file type        |
 | `cli`      | btop theme, cava, tmux, `~/.proxychains/tor.conf`               |
 | `scripts`  | the shared tools under `~/.local/bin/` (see below)              |
-| `services` | `ssh-agent.service`, the Qt theme env, cliamp's D-Bus name      |
+| `services` | Qt theme env, PipeWire/WirePlumber/ALSA audio rules, cliamp & Dolphin D-Bus names |
 | `theme`    | aether, Vencord, vicinae, warp-terminal rainynight themes, the `RainyNight` Qt colour scheme |
 | `wallpapers` | `~/Pictures/Wallpapers/` — the images themselves              |
 | `kdeglobals` | the palette Qt apps read — Dolphin, Ark, Gwenview              |
