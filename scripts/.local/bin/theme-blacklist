@@ -1,0 +1,72 @@
+#!/bin/bash
+set -euo pipefail
+
+list="$HOME/.config/omarchy/theme-blacklist"
+[[ ! -L $list && ( ! -e $list || ( -f $list && -r $list ) ) ]] || exit 1
+
+if [[ ${1:-} == pick && ! -s $list ]]; then
+  exec omarchy-shell shell summon omarchy.image-picker '{"source":"themes"}'
+fi
+
+folders=$(omarchy-theme-list --folders)
+names=()
+args=(--multiple --width 520)
+while IFS= read -r name; do
+  [[ $name =~ ^[[:alnum:]_][[:alnum:]_.\ -]*$ ]] || continue
+  names+=("$name")
+  if [[ -s $list ]] && grep -Fxq -- "$name" "$list"; then
+    args+=(--selected "$name")
+  fi
+done <<< "$folders"
+(( ${#names[@]} )) || exit 1
+
+if [[ ${1:-} == pick ]]; then
+  current=$(<"$HOME/.local/state/omarchy/current/theme.name")
+  selected=""
+  rows=()
+  previews=$(omarchy-theme-switcher --print-rows)
+  while IFS= read -r row; do
+    path=${row%%$'\t'*}
+    name=${path##*/}
+    name=${name%.*}
+    [[ -f $path && $name =~ ^[[:alnum:]_][[:alnum:]_.\ -]*$ ]] || continue
+    grep -Fxq -- "$name" <<< "$folders" || continue
+    grep -Fxq -- "$name" "$list" && continue
+    [[ $name == "$current" ]] && selected=$path
+    rows+=("$row")
+  done <<< "$previews"
+
+  # An empty picker cannot accept input. Let the user restore hidden themes.
+  if (( ${#rows[@]} )); then
+    work=$(mktemp -d)
+    trap 'rm -rf -- "$work"' EXIT
+    data=$(printf '%s\n' "${rows[@]}" | base64 -w0)
+    reply=$(timeout 10 omarchy-shell image-selector open "" "$data" "$selected" "$work/selection" "$work/done" true true)
+    [[ $reply == ok ]] || exit 1
+    deadline=$((SECONDS + 300))
+    until [[ -e $work/done ]]; do
+      (( SECONDS < deadline )) || exit 1
+      sleep 0.05
+    done
+    [[ -s $work/selection ]] || exit 0
+    path=$(<"$work/selection")
+    for row in "${rows[@]}"; do
+      if [[ ${row%%$'\t'*} == "$path" ]]; then
+        name=${path##*/}
+        omarchy-theme-set "${name%.*}"
+        exit 0
+      fi
+    done
+    exit 1
+  fi
+fi
+
+choice=$(timeout 300 omarchy-menu-select "Theme Blacklist" "${names[@]}" -- "${args[@]}") || { status=$?; [[ $status == 1 ]] && exit 0; exit "$status"; }
+tmp=$(mktemp "$list.XXXXXX")
+trap 'rm -f -- "$tmp"' EXIT
+jq -rs --args '
+  if length == 1 and (.[0] | type == "array") and (.[0] - $ARGS.positional == [])
+  then .[0] | unique[]
+  else error("Invalid theme selection") end
+' -- "${names[@]}" <<< "$choice" > "$tmp"
+mv -T -- "$tmp" "$list"

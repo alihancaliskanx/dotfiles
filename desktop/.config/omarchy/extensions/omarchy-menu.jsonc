@@ -1,4 +1,15 @@
 {
+  "appearance.theme": {
+    "icon": "󰸌",
+    "label": "Theme",
+    "aliases": ["theme", "themes"],
+    "action": "~/.local/bin/theme-blacklist pick"
+  },
+  "appearance.theme-blacklist": {
+    "icon": "󰈉",
+    "label": "Theme Blacklist",
+    "action": "~/.local/bin/theme-blacklist"
+  },
   "trigger.toggle.startup-layout-on": {
     "icon": "󰖲",
     "label": "Startup Layout On",
