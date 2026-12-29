@@ -131,7 +131,7 @@ as_root() {
 }
 
 proxy_reachable() {
-    timeout 2 bash -c "exec 3<>/dev/tcp/${1%:*}/${1##*:}" 2>/dev/null
+    timeout 4 bash -c "exec 3<>/dev/tcp/${1%:*}/${1##*:}" 2>/dev/null
 }
 
 # ─── tunnel ──────────────────────────────────────────────────────────────────
@@ -372,6 +372,8 @@ HOSTS = (
 )
 BYPASS_HOSTS = (
     "ppy.sh",
+    "api.anthropic.com",
+    "claude.ai",
 )
 AUTO_HOSTS = set()
 AUTO_HOSTS_MAX = 500
@@ -1078,7 +1080,7 @@ reconcile_system_once() {
             [ -r "$fail_file" ] && fails="$(<"$fail_file")"
             [[ $fails =~ ^[0-9]+$ ]] || fails=0
             fails=$((fails + 1))
-            if [ "$fails" -ge 3 ]; then
+            if [ "$fails" -ge 6 ]; then
                 as_root tunnel-down || return 1
                 ssh_rule_remove
                 printf '0\n' >"$fail_file"
