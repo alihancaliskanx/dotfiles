@@ -2,5 +2,6 @@
 go = "latest"
 node = "26.14.0"
 "npm:vercel" = "latest"
+python = "latest"
 
 [settings.upgrade]
